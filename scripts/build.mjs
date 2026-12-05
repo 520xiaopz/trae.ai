@@ -202,7 +202,7 @@ function indexHtml() {
     <section class="hero">
       <span class="eyebrow"><span class="dot"></span>每日 AI 热点 · 三源精选</span>
       <h1>今天，<span class="grad">AI 圈</span><br>在聊什么？</h1>
-      <p class="hero-lead">从 GitHub Trending、Hacker News、Hugging Face 里挑出每天最热的项目、讨论和模型，用一句中文讲清楚它是什么、为什么火。</p>
+      <p class="hero-lead">从 GitHub Trending、Hacker News、Hugging Face 里挑出每天最热的项目、讨论和模型，用四段中文讲清它是什么、原理、为什么火、圈内怎么评价。</p>
       <div class="hero-meta">
         <span class="meta-pill"><strong id="heroDate">${escapeHtml(`${monthDay(data.date)} · ${data.weekday}`)}</strong><span class="sep"></span><span id="heroTotal">${data.stats?.total ?? 0} 条</span></span>
         <span class="meta-pill"><span class="src-dot gh"></span>GitHub<span class="sep"></span><span class="src-dot hn"></span>HN<span class="sep"></span><span class="src-dot hf"></span>HF</span>
