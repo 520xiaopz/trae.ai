@@ -31,6 +31,11 @@ jobs:
         run: |
           npm run fetch
           npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: latest-data
+          path: data/latest.json
+          retention-days: 1
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -45,3 +50,23 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  notify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: latest-data
+          path: data
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Send daily email
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SITE_URL: https://520xiaopz.github.io/trae.ai
+          NOTIFY_EMAIL: pdh52013@outlook.com
+        run: node scripts/notify.mjs
