@@ -59,17 +59,33 @@ function sourceSection(source) {
   const items = (source.items || []).slice(0, 3);
   if (!items.length) return '';
   const color = /^#[0-9a-f]{3,8}$/i.test(source.color || '') ? source.color : '#2563eb';
-  const rows = items.map((item) => `
+  const rows = items.map((item) => {
+    const what = item.what || item.summary || '';
+    const principle = item.principle
+      ? `<div style="font-size:13px;color:#334155;line-height:1.65;margin-top:5px;padding:7px 9px;border-left:3px solid ${color};background:#f6f8fc;"><strong style="color:${color};">原理</strong> ${escapeHtml(item.principle)}</div>`
+      : '';
+    const whyHot = item.why_hot
+      ? `<div style="font-size:12px;color:#64748b;margin-top:4px;"><strong style="color:#64748b;">为什么火</strong> ${escapeHtml(item.why_hot)}</div>`
+      : '';
+    const reception =
+      item.reception && item.reception !== '暂无公开评价'
+        ? `<div style="font-size:12px;color:#64748b;margin-top:4px;"><strong style="color:#64748b;">圈内评价</strong> ${escapeHtml(item.reception)}${item.reception_source ? ` <a href="${escapeHtml(item.reception_source)}" style="color:${color};text-decoration:none;">来源 ↗</a>` : ''}</div>`
+        : `<div style="font-size:11px;color:#9aa4b5;margin-top:4px;">暂无公开评价</div>`;
+    return `
     <div style="padding:12px 0;border-bottom:1px solid #eef1f6;">
       <div style="font-size:15px;font-weight:600;line-height:1.45;color:#111827;">
         <span style="color:#9aa4b5;font-size:12px;margin-right:6px;">#${item.rank}</span>
         <a href="${escapeHtml(item.url)}" style="color:#111827;text-decoration:none;">${escapeHtml(item.title)}</a>${deltaBadge(item)}
       </div>
-      <div style="font-size:13px;color:#5b6577;line-height:1.65;margin-top:4px;">${escapeHtml(item.summary || '')}</div>
+      <div style="font-size:13px;color:#5b6577;line-height:1.65;margin-top:4px;"><strong style="color:#94a3b8;">是什么</strong> ${escapeHtml(what)}</div>
+      ${principle}
+      ${whyHot}
+      ${reception}
       <div style="font-size:12px;margin-top:5px;">
         <a href="${SITE_URL}/i/${encodeURIComponent(item.slug)}.html" style="color:#2563eb;text-decoration:none;">站内解读 →</a>
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
   return `
     <div style="margin-top:22px;">
       <div style="font-size:12px;font-weight:700;letter-spacing:1.2px;color:${color};text-transform:uppercase;">${escapeHtml(source.name)}</div>
@@ -83,7 +99,12 @@ function buildText(data) {
     lines.push(source.name);
     for (const item of (source.items || []).slice(0, 3)) {
       lines.push(`#${item.rank} ${item.title}${deltaText(item)}`);
-      lines.push(item.summary || '');
+      lines.push(`是什么：${item.what || item.summary || ''}`);
+      if (item.principle) lines.push(`原理：${item.principle}`);
+      if (item.why_hot) lines.push(`为什么火：${item.why_hot}`);
+      if (item.reception && item.reception !== '暂无公开评价') {
+        lines.push(`圈内评价：${item.reception}${item.reception_source ? ` ${item.reception_source}` : ''}`);
+      }
       lines.push(item.url);
       lines.push('');
     }

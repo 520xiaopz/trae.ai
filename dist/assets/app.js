@@ -38,6 +38,7 @@
   const state = {
     data: initial,
     source: new URLSearchParams(location.search).get('src') || 'all',
+    tag: new URLSearchParams(location.search).get('tag') || '',
     date: initial.date,
     historyCache: new Map([[initial.date, initial]]),
     shareItem: null,
@@ -112,15 +113,44 @@
   function renderCard(item, source) {
     const meta = SOURCE_META[item.source] || source;
     const isTop = item.rank <= 3;
-    const tags = item.tags
-      .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
+    const tags = (item.tags || [])
+      .map(
+        (tag) =>
+          `<button class="tag tag-btn${state.tag === tag ? ' is-active' : ''}" type="button" data-tag="${escapeHtml(tag)}" aria-label="筛选标签 ${escapeHtml(tag)}">${escapeHtml(tag)}</button>`,
+      )
       .join('');
-    const metrics = item.metrics
+    const metrics = (item.metrics || [])
       .map(
         (metric) =>
           `<span class="metric">${escapeHtml(metric.label)} <strong>${escapeHtml(metric.value)}</strong></span>`,
       )
       .join('');
+    const what = item.what || item.summary || '';
+    const principle = item.principle;
+    const whyHot = item.why_hot;
+    const reception = item.reception || '';
+    const receptionEmpty =
+      !reception || reception === '暂无公开评价' || !item.reception_source;
+    const principleBlock = principle
+      ? `<div class="card-principle${principle === '原文未说明' ? ' is-muted' : ''}">
+          <span class="card-label">原理</span>
+          <p>${escapeHtml(principle)}</p>
+        </div>`
+      : '';
+    const whyBlock = whyHot
+      ? `<p class="card-why"><span class="card-label">为什么火</span>${escapeHtml(whyHot)}</p>`
+      : '';
+    const receptionBlock = reception
+      ? `<div class="card-reception${receptionEmpty ? ' is-empty' : ''}">
+          <span class="card-label">圈内评价</span>
+          <span class="reception-text">${escapeHtml(reception)}</span>
+          ${
+            !receptionEmpty && item.reception_source
+              ? `<a class="reception-source" href="${escapeHtml(item.reception_source)}" target="_blank" rel="noopener">来源 ↗</a>`
+              : ''
+          }
+        </div>`
+      : '';
 
     const discuss =
       item.discussUrl && item.discussUrl !== item.url
@@ -131,7 +161,6 @@
       <li class="card${isTop ? ' is-top' : ''}" id="${escapeHtml(item.id)}" style="--source-color:${meta.color}">
         <div class="rank-col">
           <span class="rank-num">${item.rank}</span>
-          ${deltaMarkup(item)}
         </div>
         <div class="card-body">
           <div class="card-top">
@@ -139,9 +168,13 @@
             ${tags}
           </div>
           <h3 class="card-title"><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a></h3>
-          <p class="card-summary">${escapeHtml(item.summary)}</p>
           <div class="card-metrics">${metrics}</div>
+          <p class="card-what">${escapeHtml(what)}</p>
+          ${principleBlock}
+          ${whyBlock}
+          ${receptionBlock}
           <div class="card-actions">
+            ${deltaMarkup(item)}
             <a class="action-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${escapeHtml(meta.action)} ${ICONS.arrow}</a>
             ${discuss}
             <button class="share-btn" type="button" data-share="${escapeHtml(item.id)}" aria-label="分享 ${escapeHtml(item.title)}">
@@ -173,19 +206,41 @@
   function renderFeed() {
     const feed = $('#feed');
     const data = state.data;
-    const sources =
+    let sources =
       state.source === 'all'
         ? data.sources
         : data.sources.filter((source) => source.key === state.source);
 
+    if (state.tag) {
+      sources = sources
+        .map((source) => ({
+          ...source,
+          items: (source.items || []).filter((item) => (item.tags || []).includes(state.tag)),
+        }))
+        .filter((source) => source.items.length);
+    }
+
     feed.innerHTML = sources.length
       ? sources.map(renderSourceSection).join('')
-      : '<div class="empty">这一天还没有收录内容。</div>';
+      : `<div class="empty">${state.tag ? '没有匹配该标签的条目。' : '这一天还没有收录内容。'}</div>`;
 
     $$('.share-btn', feed).forEach((button) => {
       button.addEventListener('click', () => {
         const item = findItem(button.dataset.share);
         if (item) openShare(item);
+      });
+    });
+
+    $$('.tag-btn', feed).forEach((button) => {
+      button.addEventListener('click', () => {
+        const tag = button.dataset.tag || '';
+        state.tag = state.tag === tag ? '' : tag;
+        const url = new URL(location.href);
+        if (state.tag) url.searchParams.set('tag', state.tag);
+        else url.searchParams.delete('tag');
+        history.replaceState(null, '', url);
+        renderFilters();
+        renderFeed();
       });
     });
   }
@@ -201,10 +256,22 @@
   function renderFilters() {
     const data = state.data;
     const total = data.stats?.total || data.sources.reduce((sum, source) => sum + source.items.length, 0);
+    const tagCount = state.tag
+      ? data.sources.reduce(
+          (sum, source) =>
+            sum + source.items.filter((item) => (item.tags || []).includes(state.tag)).length,
+          0,
+        )
+      : 0;
     const chips = [
       `<button class="filter-chip${state.source === 'all' ? ' active' : ''}" type="button" data-filter="all">
         <span>全部</span><span class="count">${total}</span>
       </button>`,
+      state.tag
+        ? `<button class="filter-chip tag-filter active" type="button" data-clear-tag aria-label="清除标签筛选">
+            <span>标签：${escapeHtml(state.tag)}</span><span class="count">${tagCount} ×</span>
+          </button>`
+        : '',
       ...data.sources.map((source) => {
         const meta = SOURCE_META[source.key];
         return `<button class="filter-chip${state.source === source.key ? ' active' : ''}" type="button" data-filter="${source.key}">
@@ -215,6 +282,15 @@
     $('#filters').innerHTML = chips.join('');
     $$('#filters .filter-chip').forEach((chip) => {
       chip.addEventListener('click', () => {
+        if (chip.dataset.clearTag !== undefined) {
+          state.tag = '';
+          const url = new URL(location.href);
+          url.searchParams.delete('tag');
+          history.replaceState(null, '', url);
+          renderFilters();
+          renderFeed();
+          return;
+        }
         state.source = chip.dataset.filter;
         const url = new URL(location.href);
         if (state.source === 'all') url.searchParams.delete('src');

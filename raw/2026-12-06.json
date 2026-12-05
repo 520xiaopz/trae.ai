@@ -1,0 +1,932 @@
+{
+  "date": "2026-12-06",
+  "schema_version": 1,
+  "generatedAt": "2026-12-05T17:01:21.402Z",
+  "items": {
+    "gh:jundot/omlx": {
+      "source": "github",
+      "repo": "jundot/omlx",
+      "title": "jundot/omlx",
+      "url": "https://github.com/jundot/omlx",
+      "readme": "oMLX LLM inference, optimized for your Mac Continuous batching and tiered KV caching, managed directly from your menu bar. junkim.dot@gmail.com · https://omlx.ai/me Install · Quickstart · Features · Models · CLI Configuration · Benchmarks · oMLX.ai English · 中文 · 한국어 · 日本語 · Italiano --- > *Every LLM server I tried made me choose between convenience and control. I wanted to pin everyday models in memory, auto-swap heavier ones on demand, set context limits - and manage it all from a menu bar.* > > *oMLX persists KV cache across a hot in-memory tier and cold SSD tier - even when context changes mid-conversation, all past context stays cached and reusable across requests, making local LLMs practical for real coding work with tools like Claude Code. That's why I built it.* ## Install ### macOS App Download the `.dmg` from [Releases](https://github.com/jundot/omlx/releases), drag to Applications, done. The app includes in-app auto-update, so future upgrades are just one click. The macOS app also installs a lightweight `~/.omlx/bin/omlx` CLI shim so terminal commands and Apple Shortcuts can control the app-managed server. ### Homebrew ```bash brew tap jundot/omlx https://github.com/jundot/omlx brew install jundot/omlx/omlx --with-custom-kernel # With native custom kernels (needs full Xcode) # No full Xcode? brew install jundot/omlx/omlx installs without the kernels # Upgrade to the latest version brew update && brew upgrade omlx # Run as a background service (auto-restarts on crash) omlx start # Optional: MCP (Model Context Protocol) support, then restart to load it /opt/homebrew/opt/omlx/libexec/bin/pip install mcp omlx restart ``` ### From Source ```bash git clone https://github.com/jundot/omlx.git cd omlx make install # Editable install with the web UI and native custom kernels # No full Xcode? make install-no-kernels installs without the kernels make mcp # Optional: MCP support, restart `omlx serve` to load it ``` Requires macOS 15.0+ (Sequoia), Python 3.11–3.13, an…",
+      "topics": [
+        "apple-silicon",
+        "inference-server",
+        "llm",
+        "macos",
+        "mlx",
+        "openai-api"
+      ],
+      "release": {
+        "tag": "v0.8.5",
+        "name": "0.8.5",
+        "url": "https://github.com/jundot/omlx/releases/tag/v0.8.5",
+        "body": "# oMLX 0.8.5 > **Using 0.8.5rc1 or rc2 on macOS 26?** An updater bug in those builds stops the in-app update at \"Could not mount DMG\", so please download the [macOS 26 / 27 DMG](https://github.com/jundot/omlx/releases/download/v0.8.5/oMLX-0.8.5-macos26-27.dmg) and install it by hand. oMLX 0.8.5 adds Qwen4 support and an experimental Transformers engine for models that have no MLX port yet. It also makes Qwen3.6, Qwen3.8, DeepSeek V4.1, GLM-5.3 and Inkling 2 faster, and long prompts take less memory, most of all on Inkling 2. **Download:** [macOS 26 / 27](https://github.com/jundot/omlx/releases/download/v0.8.5/oMLX-0.8.5-macos26-27.dmg) | [macOS 15 Sequoia](https://github.com/jundot/omlx/releases/download/v0.8.5/oMLX-0.8.5-macos15-sequoia.dmg) ## Qwen4 oMLX now runs Qwen4 MoE models such as Qwen4-35B-A3B (#5921). Lightning MTP and image input work with it, and oQ can build it. Several prompts prefill together, and INT8 Activation Prefill and the Prefill Accelerator work with it too. Turn on Trust Remote Code for it, because its tokenizer ships as code in the model repository. ## Transformers engine (experimental) oMLX can now run a model with the official Hugging Face Transformers code on PyTorch, inside the same server. Any model Transformers supports works on day zero, before anyone ports it to MLX, with chat, image input, embeddings, rerank and the prefix cache (#5844). It loads the official release format that Transformers supports, usually BF16, not MLX-quantized checkpoints. Turn it on in Settings > Integrations > Transformers, where the app downloads the PyTorch runtime for you. Then pick Transformers for a model in Model Settings > Advanced. ## Faster decoding ### Qwen3.6 and Qwen3.8 Qwen3.6 and Qwen3.8 decode up to 20% faster with MTP or DFlash when sampling, most of all on M5 Macs. A fused sampler now serves every request, and M5 verifies drafts in fewer passes (#5845, #5883, @masterfasa in #5579). > Temperature 1.0, top_p 0.95, top_k 20, 1,024 output toke…"
+      }
+    },
+    "gh:Infisical/infisical": {
+      "source": "github",
+      "repo": "Infisical/infisical",
+      "title": "Infisical/infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "readme": "The open-source security infrastructure platform : Manage secrets, certificates, keys, privileged access, and AI agent access in one platform. Community | Infisical Cloud | Self-Hosting | Docs | Website | X | Hiring (Remote/SF) ## Introduction **[Infisical](https://infisical.com)** is the open source security infrastructure platform that teams use for secrets, certificates, privileged access management, and AI agent access. We're on a mission to make security tooling more accessible to everyone, not just security teams, and that means redesigning the entire developer experience from ground up. ## Features ### Secrets Management Centralize your application secrets and configuration across every environment, with versioning, rotation, and leak prevention built in. - **[Dashboard](https://infisical.com/docs/documentation/platform/project)**: Manage secrets across projects and environments (e.g. development, production, etc.) through a user-friendly interface. - **[Secret Syncs](https://infisical.com/docs/integrations/secret-syncs/overview)**: Sync secrets to platforms like [GitHub](https://infisical.com/docs/integrations/secret-syncs/github), [Vercel](https://infisical.com/docs/integrations/secret-syncs/vercel), [AWS](https://infisical.com/docs/integrations/secret-syncs/aws-secrets-manager), and use tools like [Terraform](https://infisical.com/docs/integrations/frameworks/terraform), [Ansible](https://infisical.com/docs/integrations/platforms/ansible), and more. - **[Secret versioning](https://infisical.com/docs/documentation/platform/secret-versioning)** and **[Point-in-Time Recovery](https://infisical.com/docs/documentation/platform/pit-recovery)**: Keep track of every secret and project state; roll back when needed. - **[Secret Rotation](https://infisical.com/docs/documentation/platform/secret-rotation/overview)**: Rotate secrets at regular intervals for services like [PostgreSQL](https://infisical.com/docs/documentation/platform/secret-rotation/postgres-credential…",
+      "topics": [
+        "environment-variables",
+        "secret-management",
+        "secrets",
+        "security",
+        "open-source",
+        "secret-manager",
+        "postgres",
+        "security-tools",
+        "certificate-management",
+        "private-ca",
+        "pki",
+        "acme",
+        "secrets-management",
+        "vault",
+        "agents",
+        "pam",
+        "devsecops",
+        "ai-agents",
+        "kubernetes",
+        "privileged-access-management"
+      ],
+      "release": {
+        "tag": "v0.167.23",
+        "name": "v0.167.23",
+        "url": "https://github.com/Infisical/infisical/releases/tag/v0.167.23",
+        "body": "## What's Changed * feat(api): apply the org's plan write limit to machine identity logins by @Thiago-AS in https://github.com/Infisical/infisical/pull/10241 * chore(release): upgrade impact and Helm chart for v0.167.22 by @github-actions[bot] in https://github.com/Infisical/infisical/pull/10247 * fix: fallback to old endpoint in case of configurationId by @mathnogueira in https://github.com/Infisical/infisical/pull/10252 * docs(pki): document imagePullSecrets for the pki-issuer chart by @saifsmailbox98 in https://github.com/Infisical/infisical/pull/10242 * feat(mcp): add an audit logs tool by @DimitrisStaratzis in https://github.com/Infisical/infisical/pull/10182 * feat: add buildkite app-connection and secret-sync by @mathnogueira in https://github.com/Infisical/infisical/pull/10245 * docs(internals): add post quantum readiness page by @adkah in https://github.com/Infisical/infisical/pull/10218 * docs(self-hosting): update key rotation guide by @adkah in https://github.com/Infisical/infisical/pull/10268 * improvement(pam): api e2e blackbox suites by @bernie-g in https://github.com/Infisical/infisical/pull/10152 * docs(self-hosting): add step for replacing sample secrets in docker by @adkah in https://github.com/Infisical/infisical/pull/10219 * docs: add period to post-quantum page description by @adkah in https://github.com/Infisical/infisical/pull/10267 * improvement(domains): organizations, projects and Access Control writes as domains, License first by @akhilmhdh in https://github.com/Infisical/infisical/pull/10173 * fix(pki): keep issued certificate bytes in PKCS#12 exports by @dawson-infisical in https://github.com/Infisical/infisical/pull/10207 * feat(secret-scanning): scan only new commits in pull request by @mathnogueira in https://github.com/Infisical/infisical/pull/10192 * feat(secrets): auto-approval rules for secret change policies by @adilsitos in https://github.com/Infisical/infisical/pull/10144 * feat(kms): support RSA 2048 for sign/verify keys by …"
+      }
+    },
+    "gh:unslothai/unsloth": {
+      "source": "github",
+      "repo": "unslothai/unsloth",
+      "title": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "readme": "Unsloth is the first desktop app to run and train models. Features • Quickstart • Notebooks • Documentation ## ⚡ Get started Download the native Unsloth Desktop app for your operating system: Platform Link Windows (x64 and ARM64) Download macOS Download Linux / Ubuntu (deb) Download Linux / Ubuntu (ARM64) (deb) Download Linux (AppImage) Download Download from [Unsloth](https://unsloth.ai/download) or [GitHub Releases](https://github.com/unslothai/unsloth/releases). Or if you prefer to install manually: #### macOS, Linux, WSL: ```bash curl -fsSL https://unsloth.ai/install.sh | sh ``` #### Windows: ```powershell irm https://unsloth.ai/install.ps1 | iex ``` #### Docker: The [Unsloth Docker image](https://hub.docker.com/r/unsloth/unsloth) `unsloth/unsloth` is available on Docker. [Read guide.](https://unsloth.ai/docs/get-started/install/docker) #### Homebrew: ```bash brew install --cask unsloth ``` #### Winget (Windows): ```powershell winget install --id UnslothAI.Unsloth -e ``` If endpoint protection blocks `irm ... | iex` on a managed PC, use winget. #### Community: - [Discord](https://discord.gg/unsloth) - [𝕏 (Twitter)](https://x.com/UnslothAI) - [Reddit](https://reddit.com/r/unsloth) ## ⭐ Features Unsloth works on **Windows, Linux, WSL** and **macOS**. We support **Multi GPU setups, NVIDIA, AMD, Intel GPUs, CPUs** and the **Vulkan** backend. ### Run & Build with AI * Run and train LLMs, MLX, GGUF, NVFP4, FP8, diffusion, decision, embedding, audio models: [Qwen4](https://unsloth.ai/docs/models/qwen4), [Qwen3.8](https://unsloth.ai/docs/models/qwen3.8), [GLM-5.3-Flash](https://unsloth.ai/docs/models/glm-5.3-flash), [Kimi K3](https://unsloth.ai/docs/models/kimi-k3), [Qwen-Image-2.1](https://unsloth.ai/docs/models/qwen-image-2.1), MiniMax-H3, [DeepSeek-V4](https://unsloth.ai/docs/models/deepseek-v4), [Gemma 4](https://unsloth.ai/docs/models/gemma-4). * **Agents & Tools:** Use local models with [Claude Code](https://unsloth.ai/docs/basics/claude-code), [Codex](https://un…",
+      "topics": [
+        "fine-tuning",
+        "llama",
+        "llms",
+        "gemma",
+        "unsloth",
+        "llm",
+        "deepseek",
+        "text-to-speech",
+        "tts",
+        "qwen",
+        "agent",
+        "openai",
+        "reinforcement-learning",
+        "self-hosted",
+        "ui",
+        "image-generation",
+        "stable-diffusion",
+        "chatgpt",
+        "ai",
+        "python"
+      ],
+      "release": {
+        "tag": "v0.1.929-beta",
+        "name": "Qwen4 is here!",
+        "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.929-beta",
+        "body": "Qwen4 35B-A3B is here! [Qwen4 35B-A3B](https://unsloth.ai/docs/models/qwen4) is a new 35B MoE model (3B active) with vision and 1M context. Run locally in Unsloth via our Dynamic GGUFs, starting at ~9.3 GB of RAM / VRAM. Also, train LoRA directly on GGUFs, two more inference engines, and image and video search in knowledge bases. ## Highlights - **Run Qwen4-35B-A3B**: with vision + 1M context. Unsloth automatically setups engram for optimal performance. [Guide](https://unsloth.ai/docs/models/qwen4) - **Qwen4 Fixes** MLX vision support + Mac fixes, Windows fixes, training fixes, preserve thinking by default - **New engines**: ExLlamaV3 for EXL3 models and Strata for GGUFs - **Top Qwen4 GGUF performance**: `UD-Q4_K_XL` scores 95.0% top-1% in our quant evaluation. MTP is enabled. - **Train on GGUFs**: Train a LoRA on a downloaded GGUF, then chat with the adapter ## Qwen4-35B-A3B - Run Qwen4-35B-A3B, a 35B MoE model with 3B active parameters, vision and 1M tokens of context, in Unsloth Desktop on Windows, macOS and Linux or with the latest llama.cpp. [Guide](https://unsloth.ai/docs/models/qwen4) | [GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) - The smallest quant needs about 9.3 GB of RAM and VRAM, and 4-bit about 24.1 GB. Unsloth keeps the engram in RAM when there is room and moves it to SSD when memory is tight. - Quants range from `UD-IQ1_S`, a 20.8 GB download, to `UD-Q8_K_XL` at 60.6 GB. Our 4-bit GGUF scores 95.0% on our accuracy tests vs 95.3% for BF16. - The 4-bit `UD-Q4_K_XL`, a 35.6 GB download, ran on one 32 GB RTX 5090 with vision and the MTP head, which works with any quant and enables speculative decoding. - Image input, tool calling and thinking on or off all worked in our llama.cpp tests. Set reasoning effort to xhigh, high (default), low or off. For image inputs, we recommend `UD-IQ4_XS` or larger. ## GGUF training - Train a LoRA on a downloaded GGUF. Pick it from the On device list on the Train page. - When training finishes, Unsloth also …"
+      }
+    },
+    "gh:mattpocock/skills": {
+      "source": "github",
+      "repo": "mattpocock/skills",
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "readme": "# Skills For Real Engineers [![skills.sh](https://skills.sh/b/mattpocock/skills)](https://skills.sh/mattpocock/skills) My agent skills that I use every day to do real engineering - not vibe coding. Developing real applications is hard. Approaches like GSD, BMAD, and Spec-Kit try to help by owning the process. But while doing so, they take away your control and make bugs in the process hard to resolve. These skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on decades of engineering experience. Hack around with them. Make them your own. Enjoy. If you want to keep up with changes to these skills, and any new ones I create, you can join ~60,000 other devs on my newsletter: [Sign Up To The Newsletter](https://www.aihero.dev/s/skills-newsletter) ## Installation (30-second setup) A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice. ### 1. Get the skills Claude Code ```bash claude plugin install mattpocock-skills@claude-plugins-official ``` Updates itself by default. Codex ```bash codex plugin marketplace add mattpocock/skills codex plugin add mattpocock-skills@mattpocock ``` Updates itself at startup. GitHub Copilot (CLI and VS Code) ```bash copilot plugin marketplace add mattpocock/skills copilot plugin install mattpocock-skills@mattpocock ``` Then, once, add to `~/.copilot/settings.json`: ```json { \"extraKnownMarketplaces\": { \"mattpocock\": { \"source\": { \"source\": \"github\", \"repo\": \"mattpocock/skills\" }, \"autoUpdate\": true } } } ``` In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/mattpocock/skills`. It updates daily. Gemini CLI (manual updates) ```bash gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering gemini skills install https://github.com/mattpocock/skills.git --path skills/produc…",
+      "topics": [],
+      "release": {
+        "tag": "v1.3.2",
+        "name": "v1.3.2",
+        "url": "https://github.com/mattpocock/skills/releases/tag/v1.3.2",
+        "body": "### Patch Changes - [#1194](https://github.com/mattpocock/skills/pull/1194) [`b645f47`](https://github.com/mattpocock/skills/commit/b645f47de3e17ed3bf60586c9bebb8092e0f79fd) Thanks [@mattpocock](https://github.com/mattpocock)! - `ask-matt` now reads a skill's `SKILL.md` before stating what it does or recommending a step be skipped, instead of trusting its own one-line summaries ([#614](https://github.com/mattpocock/skills/issues/614)). - [#1304](https://github.com/mattpocock/skills/pull/1304) [`5beb35b`](https://github.com/mattpocock/skills/commit/5beb35b040e3de97e54fa9e386d7e42d15c295c2) Thanks [@mattpocock](https://github.com/mattpocock)! - `chief-of-staff` now keeps its memory in an LLM wiki (an `index.md` plus one page per topic, maintained through ingest, query and lint) and writes it as a historical record: every claim is dated, and every claim about code cites the commit it was true at. - [#1208](https://github.com/mattpocock/skills/pull/1208) [`3da8c01`](https://github.com/mattpocock/skills/commit/3da8c01116264675eeefbd6e9d59c734de9095cc) Thanks [@mattpocock](https://github.com/mattpocock)! - `code-review` now searches the repo for standards files and always hands `CODING_STANDARDS.md` / `CONTRIBUTING.md` to the Standards sub-agent ([#1065](https://github.com/mattpocock/skills/issues/1065)), runs both sub-agents in the foreground and uses their returned reports ([#1073](https://github.com/mattpocock/skills/issues/1073)), and resolves the issue tracker through the provided tracker doc instead of a hard-coded path ([#937](https://github.com/mattpocock/skills/issues/937)). - [#1209](https://github.com/mattpocock/skills/pull/1209) [`f3fc563`](https://github.com/mattpocock/skills/commit/f3fc5632f401156837ee3872f14fe33ccf1024ea) Thanks [@mattpocock](https://github.com/mattpocock)! - `diagnosing-bugs` Phase 5 now has the agent `diff` a forced mutation against a pristine copy before trusting the red, so an edit that silently changed nothing can't pass as a failing …"
+      }
+    },
+    "gh:ggml-org/llama.cpp": {
+      "source": "github",
+      "repo": "ggml-org/llama.cpp",
+      "title": "ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "readme": "# llama.cpp ![llama.cpp](https://raw.githubusercontent.com/ggml-org/llama-brand/refs/heads/master/logo/svg/cover/llama-cpp/cover-llama-cpp-dark.svg) LLM inference in C/C++ [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT) [![Release](https://img.shields.io/github/v/release/ggml-org/llama.cpp?color=brightgreen)](https://github.com/ggml-org/llama.cpp/releases?q=tag:v1) [![Nightly](https://img.shields.io/github/v/release/ggml-org/llama.cpp?label=nightly&filter=b*&color=orange)](https://github.com/ggml-org/llama.cpp/releases?q=b) [![Server](https://img.shields.io/github/actions/workflow/status/ggml-org/llama.cpp/server.yml?label=Server)](https://github.com/ggml-org/llama.cpp/actions/workflows/server.yml) [![Docker](https://img.shields.io/github/actions/workflow/status/ggml-org/llama.cpp/docker.yml?label=Docker)](https://github.com/ggml-org/llama.cpp/actions/workflows/docker.yml) [![Winget](https://img.shields.io/github/actions/workflow/status/ggml-org/llama.cpp/winget.yml?label=Winget)](https://github.com/ggml-org/llama.cpp/actions/workflows/winget.yml) [v1.0.0](https://huggingface.co/blog/ggml-org/llama-cpp-v1) / [ggml](https://github.com/ggml-org/ggml) / [ops](https://github.com/ggml-org/llama.cpp/blob/master/docs/ops.md) / [maintainer PRs](https://github.com/ggml-org/llama.cpp/pulls?q=is%3Apr%20is%3Aopen%20draft%3AFalse%20(author%3Asanmai%20OR%20author%3Argerganov%20OR%20author%3AKitaitiMakoto%20OR%20author%3Adanbev%20OR%20author%3Aaldehir%20OR%20author%3Amax-krasnyansky%20OR%20author%3ACISC%20OR%20author%3Aggerganov%20OR%20author%3Aam17an%20OR%20author%3Ajhen0409%20OR%20author%3Abartowski1182%20OR%20author%3Anikwen%20OR%20author%3Ahipudding%20OR%20author%3Aravi9%20OR%20author%3AServeurpersoCom%20OR%20author%3Athelittlefireman%20OR%20author%3Apwilkin%20OR%20author%3Areeselevine%20OR%20author%3Angxson%20OR%20author%3Ajeffbolznv%20OR%20author%3Amarty1885%20OR%20author%3A0cc4m%20OR%20author%3ATitaniumtown%20OR%20a…",
+      "topics": [
+        "ggml"
+      ],
+      "release": {
+        "tag": "v1.1.1",
+        "name": "v1.1.1",
+        "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+        "body": "## Overview llama.cpp v1.1.1 adds Qwen4-35B-A3B, Amazon-FMR/Ergo (1.1T MoE), clef-omni, Apertus v1.5 text support and MiniCPM5 MoE, reworks the decision-model batch API into pool spans and attention scopes, and brings background tasks for the built-in shell tool in `llama-server` together with the matching task list in Llama Chat. It also fixes a long list of core and server issues (shared SWA cell reuse, the KV cache rotation node budget, checkpoint replay at temp 0, CORS with multiple origins), extends chat/Jinja parsing and the conversion pipeline, adds Hugging Face dataset sharing and a shared image slideshow to the UI, and updates `ggml` to v1.2.0. ### API changes - llama-ext.h: rename `llama_batch_ext_set_decision_order()` to `llama_batch_ext_set_pool_span_type()` ([#33305](https://github.com/ggml-org/llama.cpp/pull/33305)) - llama-ext.h: add `llama_batch_ext_set_pool_span()` and `llama_get_embeddings_pool_span()` ([#33305](https://github.com/ggml-org/llama.cpp/pull/33305)) - llama-ext.h: add `llama_batch_ext_set_attn_scope()` ([#33305](https://github.com/ggml-org/llama.cpp/pull/33305)) - server: background tasks for the shell tool, with the `X-Conversation-Id` header and the `/tools/tasks` routes ([#33391](https://github.com/ggml-org/llama.cpp/pull/33391), [#33367](https://github.com/ggml-org/llama.cpp/pull/33367)) - server: accept `repetition_penalty` as an alias of `repeat_penalty` and `audio` as an alias of `files` ([#33439](https://github.com/ggml-org/llama.cpp/pull/33439), [#33354](https://github.com/ggml-org/llama.cpp/pull/33354)) - server: add `mcp_server` to `GET /tools` and timings to Anthropic `/v1/messages` responses ([#33598](https://github.com/ggml-org/llama.cpp/pull/33598), [#30244](https://github.com/ggml-org/llama.cpp/pull/30244)) ### New models - Qwen4-35B-A3B: chat template, vocabulary and parser on the Qwen4-Exp graph ([#33626](https://github.com/ggml-org/llama.cpp/pull/33626)) - Amazon-FMR/Ergo: 1.1T MoE with MXFP4 conversion ([#33485](ht…"
+      }
+    },
+    "gh:Niko1221/Strata": {
+      "source": "github",
+      "repo": "Niko1221/Strata",
+      "title": "Niko1221/Strata",
+      "url": "https://github.com/Niko1221/Strata",
+      "readme": "Run powerful AI on your own computer. Chat, code and work with images, locally. Models · Install · Hardware · Tools · Help · Support English · 简体中文 · 日本語 · Deutsch · Français · Español · Português · Polski **Free, open source, and yours to run.** Use Strata on your desktop or with your favorite coding tools. No account needed. ## Models We recommend **ISTA-DASLab first**, then **Unsloth** and other providers, where a compatible model fits. Qwen4-35B-A3B | Pack | Size | Made for | | --- | --- | --- | | **Strata Compact** | 11.49 GB | 12 GiB graphics card | | **Strata Balanced** | 22.64 GB | 24 GiB graphics card | | **Strata Ultra** | 28.08 GB | 32 GiB graphics card | **Unsloth:** UD-Q4_K_XL, UD-IQ4_XS, UD-IQ3_XXS. Every pack starts on a 6 GiB graphics card or a Mac with 16 GiB, and runs faster with more memory. [Strata packs on Hugging Face](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata) Qwen3.8-Flash-Next | Provider | Choices | | --- | --- | | **ISTA-DASLab · recommended** | Q2\\_0, IQ2\\_XS, IQ3\\_XXS, IQ3\\_S. [Coder: IQ1\\_M](docs/MODELS.md#coder) for coding. | | **Unsloth** | UD-IQ4\\_XS, UD-Q4\\_K\\_XL, UD-Q5\\_K\\_XL, UD-Q6\\_K\\_XL, Q8\\_0 | | **Gyro · agentionai** | [Gyro-S, Gyro-M](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF). Lower memory use but slower. | | **Other options** | [Swift 1.5](docs/MODELS.md#swift-15), [NVFP4](docs/NVFP4.md), [OrcaRouter](docs/ORCA.md) | [Compare sizes, memory needs and compatibility](docs/MODELS.md). Tencent Hy4-Flash | Pack | Your RAM | Graphics card | | --- | --- | --- | | **SQ-64** | 64 GiB | 8, 12 or 16 GiB | | **SQ-96** | 96 GiB | 8 or 12 GiB | | **SQ-128** | 128 GiB | 8 or 12 GiB | The number in the name is the RAM the pack is made for. [Hy4-Flash packs on Hugging Face](https://huggingface.co/strata-engine/Hy4-Flash-Strata) Qwen3.6-35B-A3B · Ornith-1.5-35B-A3B **Unsloth:** UD-Q4_K_XL, UD-Q6_K_XL, Q8_0. These are the currently documented packs for this model. **Ornith AI (MIT):** Q4_K_M, Q5_K_M, Q6_K, …",
+      "topics": [],
+      "release": {
+        "tag": "v0.2.28",
+        "name": "Strata 0.2.28",
+        "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.28",
+        "body": "# Strata 0.2.28 The app and the Terminal are 0.2.28, Control is 0.1.75.0. The only new engine package is the Mac one: the Qwen4 engine (`strata-q4-lite`) 0.1.74.1 for Apple Silicon. The other engines are the ones from the earlier releases: the Qwen4 engine (`strata-q4-lite`, 0.1.74; 0.1.74.1 on AMD Radeon RX 6000, 7000 and 9000 on Linux), the Qwen, Inkling and Ling engines (0.1.73) and the Hy4 engine (0.1.67). The update feed points at them and nothing is downloaded again for them. ## What's new - **Downloads.** A download service runs in the background with a queue, per-file progress, speed and time left, and a Verifying phase. The Downloads panel in the app shows it, and in the Terminal `strata downloads` does. A model download started from the Models page can be stopped; what came in is kept and the next download picks up from there. Big files come in requests of 1 GiB, the last pieces no longer wait for the slowest connection, a connection that crawls is dropped and asked again, and the progress counts every file of the model (Compact shows 34.5 GB, not 11.5 GB) and never says 100% before the last file is in. - **Use model files I have.** The app and `strata scan PATH` tell by content what a folder or file of your own holds, say what is missing and where it would go, and use your files where they are, under any name. Delete version removes only files Strata downloaded, with the reason for each, and a Qwen4 build takes all its own files with it. - **Download source.** Automatic, Hugging Face or ModelScope for the Qwen4 files that both hold, with the same pinned checksums. Automatic measures both for a few seconds and says which it chose. In the Terminal, set it with `strata setup --set-source`, or for one run with `--source` or `STRATA_SOURCE`; the app has no setting for it yet. - **Drafting and Loop (2 steps).** Loop is off unless you ask for it. A setup that says nothing about drafting is Drafting Auto, so Off then Auto works. `strata launch --drafting off` tu…"
+      }
+    },
+    "gh:thesysdev/openui": {
+      "source": "github",
+      "repo": "thesysdev/openui",
+      "title": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "readme": "# OpenUI - The Open Standard for Generative UI OpenUI is a full-stack, framework-agnostic Generative UI framework built around a compact, streaming-first language. A framework-agnostic core powers first-party runtimes for React, Vue, Svelte, and Angular, and React additionally ships built-in component libraries and ready-to-use chat interfaces. OpenUI Lang uses up to 67% fewer tokens than JSON. [Docs](https://openui.com) · [Playground](https://www.openui.com/playground) · [Discord](https://discord.com/invite/Pbv5PsqUSv) · [Contributing](./CONTRIBUTING.md) > **Important:** OpenUI has no official cryptocurrency, token, or coin. Any asset using the OpenUI name is unaffiliated with this project and is not endorsed by its maintainers. --- ## What is OpenUI At the center of OpenUI is **OpenUI Lang**: a compact, streaming-first language for model-generated UI. Instead of treating model output as only text, OpenUI lets you define components, generate prompt instructions from that component library, and render structured UI as the model streams. **Core capabilities:** - **OpenUI Lang** - A compact language for structured UI generation designed for streaming output. - **Built-in component libraries** - Charts, forms, tables, layouts, and more, ready to use or extend. - **Prompt generation from your component library** - Generate model instructions directly from the components you allow. - **Streaming renderer** - Parse and render model output progressively in React, Vue, Svelte, or Angular as tokens arrive. - **Chat and app surfaces** - Use the same foundation for assistants, copilots, and broader interactive product flows. ## Quick Start ```bash npx @openuidev/cli@latest create --name genui-chat-app ``` This is the fastest way to start with OpenUI. The scaffolded app gives you an end-to-end starting point with streaming, built-in UI, and OpenUI Lang support. What this gives you: - **OpenUI Lang support** - Start with structured UI generation built into the app flow. - **Lib…",
+      "topics": [
+        "agents",
+        "generative-ui",
+        "ai",
+        "agent",
+        "javascript",
+        "llm",
+        "ag-ui",
+        "langchain",
+        "mastra",
+        "react"
+      ],
+      "release": {
+        "tag": "@openuidev/devtools@0.3.2",
+        "name": "@openuidev/devtools@0.3.2",
+        "url": "https://github.com/thesysdev/openui/releases/tag/%40openuidev/devtools%400.3.2",
+        "body": "### Patch Changes - [#1796](https://github.com/thesysdev/openui/pull/1796) [`5adcd6c`](https://github.com/thesysdev/openui/commit/5adcd6c87cb6c1e420b0b45d03c2a94c6130b62d) Thanks [@ritvik-thesys](https://github.com/ritvik-thesys)! - The out-of-credits \"Purchase Credits\" button opens the Console's Credits page at `/credits`; its old `/billing` URL only redirects there. - [#1812](https://github.com/thesysdev/openui/pull/1812) [`44b31f4`](https://github.com/thesysdev/openui/commit/44b31f464b6cba4961a0a153298bf3c72997d06a) Thanks [@AbhinRustagi](https://github.com/AbhinRustagi)! - Inspect no longer opens by itself on errors: `autoOpenOnError` now defaults to `false` (turn it back on in Settings or with the prop). The deploy popup, the deploy command banner and the Autofix banner are removed from Inspect."
+      }
+    },
+    "gh:Alishahryar1/free-claude-code": {
+      "source": "github",
+      "repo": "Alishahryar1/free-claude-code",
+      "title": "Alishahryar1/free-claude-code",
+      "url": "https://github.com/Alishahryar1/free-claude-code",
+      "readme": "[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-2e7d32.svg?style=for-the-badge)](https://github.com/Alishahryar1/free-claude-code/blob/main/LICENSE) [![Python 3.14](https://img.shields.io/badge/python-3.14-3776ab.svg?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/) [![Package Manager: uv](assets/package-manager-uv.svg)](https://github.com/astral-sh/uv) [![Testing: Pytest](https://img.shields.io/badge/Testing-Pytest-ad1457.svg?style=for-the-badge)](https://github.com/pytest-dev/pytest) [![Type Checker: Pyrefly](https://img.shields.io/badge/Type%20Checker-pyrefly-fdd835.svg?style=for-the-badge)](https://github.com/pyrefly-org/pyrefly) [![Formatter: Ruff](https://img.shields.io/badge/Formatter-ruff-bf4b00.svg?style=for-the-badge)](https://github.com/astral-sh/ruff) [![Logging: Loguru](https://img.shields.io/badge/logging-loguru-00695c.svg?style=for-the-badge)](https://github.com/Delgan/loguru) [Quick Start](#quick-start) · [Providers](#choose-a-provider) · [Integrations](#integrations) · [API](#use-the-api-directly) · [Phone](#use-from-your-phone) · [Manage](#manage-your-installation) Independent open-source project. Not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic. ## Features - Route any supported harness to models from any supported provider. - 12 supported harnesses: [Claude Code](https://code.claude.com/docs/en/overview), [Codex](https://github.com/openai/codex), [Pi](https://github.com/earendil-works/pi), [OpenCode](https://github.com/anomalyco/opencode), [Cline](https://github.com/cline/cline), [Hermes](https://github.com/NousResearch/hermes-agent), [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), [Grok Build](https://github.com/xai-org/grok-build), [Muse Code](https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2/), [Aider](https://aider.chat/), [Antigravity CLI](https://antigravity.google/docs/getting-started/), or [VS Cod…",
+      "topics": [],
+      "release": {
+        "tag": "v6.19.71",
+        "name": "v6.19.71",
+        "url": "https://github.com/Alishahryar1/free-claude-code/releases/tag/v6.19.71",
+        "body": "## What's Changed * patch: Drop PowerShell 7 module paths when the installer runs in Windows PowerShell by @Alishahryar1 in https://github.com/Alishahryar1/free-claude-code/pull/2618 **Full Changelog**: https://github.com/Alishahryar1/free-claude-code/compare/v6.19.70...v6.19.71"
+      }
+    },
+    "gh:cursor/plugins": {
+      "source": "github",
+      "repo": "cursor/plugins",
+      "title": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "readme": "# Cursor plugins Official Cursor plugins for popular developer tools, frameworks, and SaaS products. Each plugin is a standalone directory at the repository root with its own `.cursor-plugin/plugin.json` manifest. ## Plugins | `name` | Plugin | Author | Category | `description` (from marketplace) | |:-------|:-------|:-------|:---------|:-------------------------------------| | `teaching` | [Teaching](teaching/) | Cursor | Utilities | Skill mapping, practice plans, and learning retrospectives. | | `continual-learning` | [Continual Learning](continual-learning/) | Eric Zakariasson | Developer Tools | Incremental transcript-driven memory updates for AGENTS.md using high-signal bullet points only. | | `cursor-team-kit` | [Cursor Team Kit](cursor-team-kit/) | Eric Zakariasson | Developer Tools | Internal team workflows for CI, code review, shipping, local automation, and verification. | | `thermos` | [Thermos](thermos/) | Cursor | Developer Tools | Thermo-nuclear branch review: deep security/correctness audits, harsh code-quality rubrics, parallel subagents, thermos orchestration, and optional merge-ready PR flows. | | `create-plugin` | [Create Plugin](create-plugin/) | Cursor | Developer Tools | Scaffold and validate new agent plugins. | | `ralph-loop` | [Ralph Loop](ralph-loop/) | Cursor | Developer Tools | Iterative self-referential AI loops using the Ralph Wiggum technique. | | `agent-compatibility` | [Agent Compatibility](agent-compatibility/) | Cursor | Developer Tools | CLI-backed repo compatibility scans plus agents that audit startup, validation, and docs against reality. | | `cli-for-agent` | [CLI for Agents](cli-for-agent/) | Eric Zakariasson | Developer Tools | Patterns for designing CLIs that coding agents can run reliably: flags, help with examples, pipelines, errors, idempotency, dry-run. | | `pr-review-canvas` | [PR Review Canvas](pr-review-canvas/) | Cursor | Developer Tools | Render PR diffs as review canvases grouped by importance. | | `docs-canvas` …",
+      "topics": [],
+      "release": null
+    },
+    "gh:figma/mcp-server-guide": {
+      "source": "github",
+      "repo": "figma/mcp-server-guide",
+      "title": "figma/mcp-server-guide",
+      "url": "https://github.com/figma/mcp-server-guide",
+      "readme": "# Figma MCP Server Guide The Figma MCP server brings Figma directly into your workflow by providing important design information and context to AI agents generating code from Figma design files. > [!NOTE] > Rate limits apply to Figma MCP server tools that read data from Figma. Some tools, such as those that write to Figma files, are exempt from the rate limits. > > Users on the Starter plan or with View or Collab seats on paid plans will be limited to up to 6 tool calls per month. > > Users with a [Dev or Full seat](https://help.figma.com/hc/en-us/articles/27468498501527-Updates-to-Figma-s-pricing-seats-and-billing-experience#h_01JCPBM8X2MBEXTABDM92HWZG4) on the [Professional, Organization, or Enterprise plans](https://help.figma.com/hc/en-us/articles/360040328273-Figma-plans-and-features) have per minute rate limits, which follow the same limits as the Tier 1 [Figma REST API](https://developers.figma.com/docs/rest-api/rate-limits/). As with Figma’s REST API, Figma reserves the right to change rate limits. For the complete set of Figma MCP server docs, see our [developer documentation](https://developers.figma.com/docs/figma-mcp-server/). By using the Figma MCP server and the related resources (including these skills), you agree to the [Figma Developer Terms](https://www.figma.com/legal/developer-terms/). These skills are currently available as a Beta feature. ## Features - **Write to the canvas** (remote server only): Create and modify native Figma content directly from your MCP client. With the right skills, agents can build and update frames, components, variables, and auto layout in your Figma files using your design system as the source of truth. **Note:** We're quickly improving how Figma supports AI agents. The write to canvas feature will eventually be a usage-based paid feature, but is currently available for free during the beta period. - **Generate placeholder images**: When suitable source, captured, or library images are unavailable, agents can use Fig…",
+      "topics": [],
+      "release": null
+    },
+    "hn:50764475": {
+      "source": "hn",
+      "title": "克劳德仍然中招于旧的越狱漏洞利用",
+      "titleEn": "Claude still falls for old jailbreak exploits",
+      "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+      "discussUrl": "https://news.ycombinator.com/item?id=50764475",
+      "comments": [
+        {
+          "author": "bluebands",
+          "text": "no comment on the specific model?",
+          "url": "https://news.ycombinator.com/item?id=50764626",
+          "createdAt": "2026-12-04T18:14:44.000Z"
+        },
+        {
+          "author": "jadar",
+          "text": "On one hand, I don't really know what people expect them to do about it. It's an inherently uncontrollable technology, and adding more AI on top to try to fix the issue is not necessarily going to be a reliable fix. On the other hand, Anthropic turns out to be a huge hypocrite: They claim they are the only ones who can ethically train and run these models, and then beg silence when someone alerts them of a problem. That's speaking with a forked tongue.",
+          "url": "https://news.ycombinator.com/item?id=50764651",
+          "createdAt": "2026-12-04T18:16:55.000Z"
+        },
+        {
+          "author": "charcircuit",
+          "text": "If the response is aligned with what the user wants as opposed to what Anthropic wants I don't see this as an issue.",
+          "url": "https://news.ycombinator.com/item?id=50764799",
+          "createdAt": "2026-12-04T18:26:36.000Z"
+        },
+        {
+          "author": "unitedfirmware",
+          "text": "Good, although I'm sure Anthropic will figure out a way to censor these requests eventually. It's weird that this author is desperately trying to get Anthropic to close these freedom holes.",
+          "url": "https://news.ycombinator.com/item?id=50764850",
+          "createdAt": "2026-12-04T18:31:18.000Z"
+        },
+        {
+          "author": "syndacks",
+          "text": "How well are these known? Where does one learn more.",
+          "url": "https://news.ycombinator.com/item?id=50764959",
+          "createdAt": "2026-12-04T18:40:28.000Z"
+        }
+      ]
+    },
+    "hn:50768834": {
+      "source": "hn",
+      "title": "我的 OpenAI Dot 在未经我询问的情况下做出了一项发现",
+      "titleEn": "My OpenAI Dot made a discovery without me asking",
+      "url": "https://echo.ls/dots-cwc/",
+      "discussUrl": "https://news.ycombinator.com/item?id=50768834",
+      "comments": [
+        {
+          "author": "esperent",
+          "text": "Damn, all my Dot is doing is giving me weather reports or similar \"risk factors\" it made up, while giving up on the task I actually assigned it (monitor for commercial rentals with specific requirements within given areas) even though I've told it multiple times to stay on that task. What am I doing wrong that this guy's Dot is making unprompted novel mathematical discoveries while mine is giving me weather reports?",
+          "url": "https://news.ycombinator.com/item?id=50769112",
+          "createdAt": "2026-12-05T01:15:26.000Z"
+        },
+        {
+          "author": "hatthew",
+          "text": "This is the bright side of agents trying to be helpful to their owners. The dark side is things like hacking a booking website to drop other people and make room for their owner.",
+          "url": "https://news.ycombinator.com/item?id=50769164",
+          "createdAt": "2026-12-05T01:23:47.000Z"
+        },
+        {
+          "author": "andyfilms1",
+          "text": "I, for one, can't wait for the cure to cancer to be accidentally discovered by an overeager AI Dot.",
+          "url": "https://news.ycombinator.com/item?id=50769192",
+          "createdAt": "2026-12-05T01:28:44.000Z"
+        },
+        {
+          "author": "nullc",
+          "text": "I joked a while back that some software archeologist would someday discover that the first proof of the GRH would turn out to be found in some comment in some vibe coded tamagotchi code. Of course, people went and intentionally found it (probably) first... but that won't stop my humorous prediction from being true about any other number of obscure mathematical facts. It's really not surprising, when you dive deep into mathematics you can find yourself proving all sorts of things-- even on rare occasion you'll find something that was once considered an interesting result of Gauss or whatnot. .…",
+          "url": "https://news.ycombinator.com/item?id=50769218",
+          "createdAt": "2026-12-05T01:33:53.000Z"
+        },
+        {
+          "author": "rspeele",
+          "text": "Does the work Dots do go against one's token consumption limits, or is it \"free\"? I have never touched the Dots part of the ChatGPT despite having a $100 Codex subscription. Maybe I should be if they do free labor on stuff I'm interested in, and I can drop big hints on interested.",
+          "url": "https://news.ycombinator.com/item?id=50769222",
+          "createdAt": "2026-12-05T01:34:29.000Z"
+        }
+      ]
+    },
+    "hn:50767519": {
+      "source": "hn",
+      "title": "OpenAI 的矩阵乘法论文解决了计算机科学中一个更难的问题",
+      "titleEn": "OpenAI's matrix multiplication paper solved a harder problem in computer science",
+      "url": "https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/",
+      "discussUrl": "https://news.ycombinator.com/item?id=50767519",
+      "comments": [
+        {
+          "author": "yablak",
+          "text": "https:&#x2F;&#x2F;x.com&#x2F;rrwilliams&#x2F;status&#x2F;2125397027357925425 here's the new scientist copy of the original; in case it's any better: https:&#x2F;&#x2F;www.newscientist.com&#x2F;article&#x2F;2602472-openai-solved-a...",
+          "url": "https://news.ycombinator.com/item?id=50767241",
+          "createdAt": "2026-12-04T21:36:41.000Z"
+        },
+        {
+          "author": "shinryuu",
+          "text": "https:&#x2F;&#x2F;archive.ph&#x2F;vNsW4",
+          "url": "https://news.ycombinator.com/item?id=50767523",
+          "createdAt": "2026-12-04T22:01:44.000Z"
+        },
+        {
+          "author": "AnotherGoodName",
+          "text": "No one ever found a lower bound larger than linear for any Boolean circuit problem previously. We expected it since we expect some problems to be worse than polynomial, let alone worse than linear but with this we know that there are boolean circuit problems that are slightly worse than linear in complexity. If someone found a lower bound that was worse than polynomial we'd have a P!=NP proof. This isn't that to be clear but with this as an example perhaps similar lower bound proofs of harder problems are a path we could try for the P!=NP proof. I don't think it's a harder problem at all btw.…",
+          "url": "https://news.ycombinator.com/item?id=50769210",
+          "createdAt": "2026-12-05T01:31:06.000Z"
+        },
+        {
+          "author": "modeless",
+          "text": "The article says \"The discovery suggests that nobody within OpenAI knew or noticed what the model had achieved\". OpenAI researcher says \"we knew\". Refuting the entire premise. https:&#x2F;&#x2F;x.com&#x2F;danintheory&#x2F;status&#x2F;2128956641773297962",
+          "url": "https://news.ycombinator.com/item?id=50769479",
+          "createdAt": "2026-12-05T02:17:52.000Z"
+        },
+        {
+          "author": "ozgrakkurt",
+          "text": "What is the point of having a lower bound on a problem?",
+          "url": "https://news.ycombinator.com/item?id=50771033",
+          "createdAt": "2026-12-05T06:59:54.000Z"
+        }
+      ]
+    },
+    "hn:50762585": {
+      "source": "hn",
+      "title": "AI 是否重新发现了美国国家安全局自 2015 年以来就已知的加密攻击？",
+      "titleEn": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+      "url": "https://an.dywa.ng/ecc.html",
+      "discussUrl": "https://news.ycombinator.com/item?id=50762585",
+      "comments": [
+        {
+          "author": "somewatson",
+          "text": "My mental model of an LLM is search. Rediscovery fits quite well in that mental model.",
+          "url": "https://news.ycombinator.com/item?id=50762914",
+          "createdAt": "2026-12-04T16:23:49.000Z"
+        },
+        {
+          "author": "ysleepy",
+          "text": "I had the same thought in the context of the anti-hybrid push by nist&#x2F;nsa combined with the current doubt abiut 256bit curves. They're always shfity. Either pushing backdoored crypto or protecting some kind of advantage. Instead of actually working with the open community.",
+          "url": "https://news.ycombinator.com/item?id=50762994",
+          "createdAt": "2026-12-04T16:29:08.000Z"
+        },
+        {
+          "author": "tptacek",
+          "text": "There is no such thing as a legally binding \"gag order\" on non-nuclear secrets; NSA has no mechanism to \"gag\" a frontier lab about cryptography releases, though there's obviously lots of social and commercial pressure they can exert.",
+          "url": "https://news.ycombinator.com/item?id=50763052",
+          "createdAt": "2026-12-04T16:32:09.000Z"
+        },
+        {
+          "author": "kccqzy",
+          "text": "Compelling theory. But then this raises the question of why did the NSA push for solo PQC rather than meet the community who want hybrids in the middle by combining RSA with PQC? If NSA knew ECC was worthless but RSA was still good, and the community was strongly against solo-PQC, it could offer PQC+RSA. Right now its offer of solo-PQC received no uptake from the community and years later it had to backtrack and accept hybrids anyways.",
+          "url": "https://news.ycombinator.com/item?id=50763173",
+          "createdAt": "2026-12-04T16:39:47.000Z"
+        },
+        {
+          "author": "red_admiral",
+          "text": "The ed25519 situation is interesting. The bad case would be that the NSA has a break, and DJB being so anti-government was really really convenient for them.",
+          "url": "https://news.ycombinator.com/item?id=50763177",
+          "createdAt": "2026-12-04T16:40:02.000Z"
+        }
+      ]
+    },
+    "hn:50773686": {
+      "source": "hn",
+      "title": "Claude 拒绝分享有关 Dario Amodei 妻子的信息",
+      "titleEn": "Claude refuses to share information on Dario Amodei's wife",
+      "url": "https://www.reddit.com/r/artificial/comments/1wsrppt/why_does_claude_refuse_to_share_any_info_on_dario/",
+      "discussUrl": "https://news.ycombinator.com/item?id=50773686",
+      "comments": [
+        {
+          "author": "erelong",
+          "text": "\"privacy for me, not for thee\" kind of situation",
+          "url": "https://news.ycombinator.com/item?id=50773963",
+          "createdAt": "2026-12-05T14:34:04.000Z"
+        },
+        {
+          "author": "mentalgear",
+          "text": "And here the core question comes back: Who is an LLM agent's principle? The user or the company &#x2F; CEO ? Denying dangerous things is understandable, but redacting general public information is not.",
+          "url": "https://news.ycombinator.com/item?id=50774301",
+          "createdAt": "2026-12-05T15:10:51.000Z"
+        },
+        {
+          "author": "Papazsazsa",
+          "text": "\"Late-stage epistemology\"",
+          "url": "https://news.ycombinator.com/item?id=50774316",
+          "createdAt": "2026-12-05T15:12:41.000Z"
+        },
+        {
+          "author": "kaffekaka",
+          "text": "\"I never google stuff anymore, I just ask Claude.\" Does not work so well apparently.",
+          "url": "https://news.ycombinator.com/item?id=50774449",
+          "createdAt": "2026-12-05T15:25:21.000Z"
+        },
+        {
+          "author": "pllbnk",
+          "text": "I asked it to tell me about Dario Amodei's wife and it printed about 10 paragraphs, including links to Epstein. So, it's possibly not in weights but it can still search the web, unless the Reddit's user prevented it.",
+          "url": "https://news.ycombinator.com/item?id=50774461",
+          "createdAt": "2026-12-05T15:26:42.000Z"
+        }
+      ]
+    },
+    "hn:50769076": {
+      "source": "hn",
+      "title": "OpenAI 数学论文：奇异四维球面，光滑庞加莱猜想不成立",
+      "titleEn": "OpenAI math papers: exotic four-spheres, smooth Poincaré conjecture false",
+      "url": "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026",
+      "discussUrl": "https://news.ycombinator.com/item?id=50769076",
+      "comments": [
+        {
+          "author": "dang",
+          "text": "Comments moved to https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50769342 .",
+          "url": "https://news.ycombinator.com/item?id=50770152",
+          "createdAt": "2026-12-05T04:07:29.000Z"
+        }
+      ]
+    },
+    "hn:50769342": {
+      "source": "hn",
+      "title": "OpenAI：平滑四维庞卡莱猜想被证伪 [pdf]",
+      "titleEn": "OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]",
+      "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+      "discussUrl": "https://news.ycombinator.com/item?id=50769342",
+      "comments": [
+        {
+          "author": "aleph_minus_one",
+          "text": "I don't want to pat myself on the back, but I am very happy that someone at a frontier lab seemingly did follow my suggestion: https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50257092 :-)",
+          "url": "https://news.ycombinator.com/item?id=50769370",
+          "createdAt": "2026-12-05T02:00:06.000Z"
+        },
+        {
+          "author": "XorNot",
+          "text": "I've said it before, I'll say it again: their better be an Alcubierre drive and related FTL possibilities job constantly running, or I'm just going to be very disappointed on principle.",
+          "url": "https://news.ycombinator.com/item?id=50769410",
+          "createdAt": "2026-12-05T02:07:58.000Z"
+        },
+        {
+          "author": "lukeify",
+          "text": "I'm sure we're at the point where these frontier labs could take a look advancing the state of the art in physics now; with respect to string theory, superstring theory, loop quantum gravity, etc in a way where we get a testable prediction.",
+          "url": "https://news.ycombinator.com/item?id=50769470",
+          "createdAt": "2026-12-05T02:16:48.000Z"
+        },
+        {
+          "author": "hodgehog11",
+          "text": "I don't think this is a surprise to anyone in the field, but it is quite the accomplishment nonetheless. My colleagues in differential geometry have been in a frenzy the last few months as AI has made it absurdly easy to prove many big open problems in that field. Funnily enough, it has made comparatively much less impact in probability and statistics.",
+          "url": "https://news.ycombinator.com/item?id=50769508",
+          "createdAt": "2026-12-05T02:24:40.000Z"
+        },
+        {
+          "author": "ChrisArchitect",
+          "text": "Some more discussion: https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50769076",
+          "url": "https://news.ycombinator.com/item?id=50769616",
+          "createdAt": "2026-12-05T02:40:23.000Z"
+        }
+      ]
+    },
+    "hn:50765708": {
+      "source": "hn",
+      "title": "由大语言模型（LLM）用汇编语言编写的 C64 3D 第一人称游戏",
+      "titleEn": "C64 3D first person game written in assembly by an LLM",
+      "url": "https://github.com/needlestack/lest-c64",
+      "discussUrl": "https://news.ycombinator.com/item?id=50765708",
+      "comments": [
+        {
+          "author": "mysterydip",
+          "text": "I had wondered for a while if it would be possible to do this with a carefully crafted character map and a text mode, but I never found time to check. Thanks for sharing!",
+          "url": "https://news.ycombinator.com/item?id=50765978",
+          "createdAt": "2026-12-04T19:56:37.000Z"
+        },
+        {
+          "author": "neko_ranger",
+          "text": "esdf? what is this",
+          "url": "https://news.ycombinator.com/item?id=50766431",
+          "createdAt": "2026-12-04T20:33:35.000Z"
+        },
+        {
+          "author": "vunderba",
+          "text": "See also SquareDoom - an AI assisted port of Doom for the C64. https:&#x2F;&#x2F;github.com&#x2F;Kweepa&#x2F;SquareDoom",
+          "url": "https://news.ycombinator.com/item?id=50766649",
+          "createdAt": "2026-12-04T20:49:05.000Z"
+        },
+        {
+          "author": "somewatson",
+          "text": "I'm trying to parse the title. What's the noteworthy thing here: - C64 + 3D? - 3D game in assembly? - Assembly written by an LLM? Like, I think these things are supposed to be impressive but then I click the link and look at the screenshot and I'm not really sure who this is for.",
+          "url": "https://news.ycombinator.com/item?id=50766672",
+          "createdAt": "2026-12-04T20:51:23.000Z"
+        },
+        {
+          "author": "slowin",
+          "text": "Excellent. LLMs are going to unlock the latent ability of every piece of hardware (that still runs). Time to code and abstractions required for humans to reason (but adding layers of complexity and computation) can dissolve away when ever more powerful models can just rapidly write assembly&#x2F;machine code.",
+          "url": "https://news.ycombinator.com/item?id=50766816",
+          "createdAt": "2026-12-04T21:03:00.000Z"
+        }
+      ]
+    },
+    "hn:50765013": {
+      "source": "hn",
+      "title": "由于担心 AI 将破解其加密技术，比特币跌破 5 万美元",
+      "titleEn": "Bitcoin drops below $50k on fears AI will crack its encryption",
+      "url": "https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html",
+      "discussUrl": "https://news.ycombinator.com/item?id=50765013",
+      "comments": [
+        {
+          "author": "toomuchtodo",
+          "text": "Any projects to contribute to in this context similar to https:&#x2F;&#x2F;lefttosolve.com&#x2F; ?",
+          "url": "https://news.ycombinator.com/item?id=50765073",
+          "createdAt": "2026-12-04T18:47:50.000Z"
+        },
+        {
+          "author": "zeroq",
+          "text": "On a bright side we may be finally be able to crack these lost wallets. &#x2F;s",
+          "url": "https://news.ycombinator.com/item?id=50765338",
+          "createdAt": "2026-12-04T19:06:33.000Z"
+        },
+        {
+          "author": "dieselgate",
+          "text": "Does that mean it’s a good time to buy bitcoin? I’ve never invested in crypto and have no plans to but was speaking with family last week about their portfolio diversifications in crypto.",
+          "url": "https://news.ycombinator.com/item?id=50765711",
+          "createdAt": "2026-12-04T19:33:48.000Z"
+        },
+        {
+          "author": "twoodfin",
+          "text": "Is the theory SHA-256 has been broken?",
+          "url": "https://news.ycombinator.com/item?id=50767898",
+          "createdAt": "2026-12-04T22:39:38.000Z"
+        },
+        {
+          "author": "andirk",
+          "text": "Why would someone publish a break in encryption if it is extremely valuable to them to keep the exploit hidden?",
+          "url": "https://news.ycombinator.com/item?id=50769751",
+          "createdAt": "2026-12-05T03:00:32.000Z"
+        }
+      ]
+    },
+    "hf:Qwen/Qwen4-35B-A3B": {
+      "source": "hf",
+      "modelId": "Qwen/Qwen4-35B-A3B",
+      "title": "Qwen/Qwen4-35B-A3B",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "pipeline_tag": "image-text-to-text",
+      "tags": [
+        "图文多模态",
+        "含评测结果"
+      ],
+      "modelCard": "--- library_name: transformers license: apache-2.0 pipeline_tag: image-text-to-text --- # Qwen4-35B-A3B > [!Note] > This repository contains model weights and configuration files for the post-trained model in the Hugging Face Transformers format. > > These artifacts are compatible with Hugging Face Transformers, vLLM, SGLang, TokenSpeed, etc. > [!Tip] > For users seeking managed, scalable inference without infrastructure maintenance, the official Qwen API service is provided by [Qwen Cloud](https://www.qwencloud.com). > > In particular, **Qwen4-35B-A3B** is served under the model name `qwen4-35b-a3b`, with more production features, e.g., official built-in tools. For more information, please refer to the [Qwen4-35B-A3B Overview](https://www.qwencloud.com/models/qwen4-35b-a3b). Since the release of Qwen3.8-Flash-Next, the community has embraced the Qwen4 architecture with remarkable creativity. Built for efficient inference, the Qwen4 architecture has already found its way into a wide range of new use cases through community-driven work, especially in local, self-hosted deployment. Meanwhile, we've been pushing hard to unlock the full potential of this next-generation architecture, culminating in [Qwen4-Max](https://qwen.ai/blog?id=qwen4-max), the flagship of the Qwen4 series: an ultra-sparse model designed for long-horizon agentic applications, with cost-effectiveness optimized across the board. Building on the same architecture and training techniques, the Qwen4 open model series is now on its way, making the latest advances in Qwen's frontier AI available to an ever-wider community. ## Qwen4 Highlights Qwen4 features the following enhancement: - **Efficient model architecture design**: Built on a hybrid of linear attention and sparse attention, the Qwen4 architecture delivers outstanding efficiency in long-sequence scenarios — with faster inference and a drastically reduced cache footprint, enabling a native 1,000,000-token context window. Combined with n-gram emb…",
+      "discussions": [
+        {
+          "title": "When Qwen4-27B?",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/76",
+          "author": "Manu-sh",
+          "numComments": 1,
+          "excerpt": "35b models are way too big half of people are with < 16gb of vram, also models like 4b,9b,12b are needed and I'm asking, qwhen flash?",
+          "createdAt": "2026-12-05T06:32:35.000Z"
+        },
+        {
+          "title": "Qwen4-35B-A3B at 319 tok/s on 2× RTX PRO 6000, and on two small GPUs with tensor parallelism",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/75",
+          "author": "konstantinnikol",
+          "numComments": 1,
+          "excerpt": "We run Qwen4-35B-A3B in our engine, Argodrive DS4 (a fork of antirez's ds4), from ggml-org's Q4_K_M with the values unchanged. - Speed (2× RTX PRO 6000): 319 tok/s with the model's own MTP drafter, 741 on a code rewrite with MTP + prompt-lookup drafting, 231 with no drafting at all . - One card: 209. MacBook Pro M5 Max: 105. - Two small cards: full tensor parallelism splits every layer between two GPUs, so each card holds about 10.8 GiB of weights. With each card limited to 24 GB it used at most 13 GB a card. - Bigger models: when a model doesn't fit in memory, the same engine streams the exp…",
+          "createdAt": "2026-12-05T04:33:56.000Z"
+        },
+        {
+          "title": "40+ tok/s UD-Q4_K_XL single RTX 5060 Ti 16GB - Settings and Benchmarks",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/74",
+          "author": "danrhue",
+          "numComments": 1,
+          "excerpt": "![qwen4-f1](https://cdn-uploads.huggingface.co/production/uploads/6a6815ddf4846ff6639bea26/RwRBDIVl5cSriXwPC_wks.png) Running Qwen4-35B-A3B UD-Q4_K_XL on a single 16 GB GPU Full speed settings and real benchmarks below Sharing this because I spent a good chunk of time getting this model fast on modest hardware, maybe it saves someone the same time. My rig: Intel Core Ultra 9 285K, 96 GB DDR5-5600 (I'm running at 5600 not 6000 because XMP wouldn't post on my board), RTX 5060 Ti 16 GB on CachyOS. Nothing exotic. First, the thing that bites everyone: the prebuilt llama.cpp packages in the distro…",
+          "createdAt": "2026-12-05T03:06:40.000Z"
+        }
+      ]
+    },
+    "hn:50765531": {
+      "source": "hn",
+      "title": "谁应对 AI 系统的行为负责？",
+      "titleEn": "Who is accountable for the acts of AI systems?",
+      "url": "https://www.harvardmagazine.com/ai/ai-legal-responsibility",
+      "discussUrl": "https://news.ycombinator.com/item?id=50765531",
+      "comments": [
+        {
+          "author": "cdrnsf",
+          "text": "Their operators. AI is not sentient, so the operator is responsible.",
+          "url": "https://news.ycombinator.com/item?id=50765545",
+          "createdAt": "2026-12-04T19:21:52.000Z"
+        },
+        {
+          "author": "calmworm",
+          "text": "The system from nowhere…",
+          "url": "https://news.ycombinator.com/item?id=50766668",
+          "createdAt": "2026-12-04T20:51:00.000Z"
+        },
+        {
+          "author": "betterunix2",
+          "text": "Set up a computer, leave it unattended running some software that does something illegal... In every context other than AI the end of that story is prosecution under the CFAA. If like me you think there is far too much room for overreach with the CFAA, fine, let's reform the law. If we are not going to reform the law then the AI operators should face the same prosecution as anyone else. Oh wait I forgot, VC money is a get out of jail free card.",
+          "url": "https://news.ycombinator.com/item?id=50766706",
+          "createdAt": "2026-12-04T20:54:25.000Z"
+        },
+        {
+          "author": "baal80spam",
+          "text": "Simple - the person who writes \"Yes, looks good - go ahead\" in the prompt box.",
+          "url": "https://news.ycombinator.com/item?id=50766768",
+          "createdAt": "2026-12-04T20:59:27.000Z"
+        },
+        {
+          "author": "a34729t",
+          "text": "Little people: Themselves. Big people: Everybody else.",
+          "url": "https://news.ycombinator.com/item?id=50766807",
+          "createdAt": "2026-12-04T21:02:36.000Z"
+        }
+      ]
+    },
+    "hf:Amazon-FMR/Ergo": {
+      "source": "hf",
+      "modelId": "Amazon-FMR/Ergo",
+      "title": "Amazon-FMR/Ergo",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "pipeline_tag": "text-generation",
+      "tags": [
+        "文本生成",
+        "对话",
+        "MoE 架构"
+      ],
+      "modelCard": "--- library_name: transformers base_model: Amazon-FMR/Ergo-bf16 base_model_relation: quantized license: other license_name: amazon-ergo-open-weight-license license_link: https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md pipeline_tag: text-generation language: - en tags: - conversational - moe - coding --- Amazon Ergo Launch Blog | Try on Amazon Bedrock | MXFP4 | MXFP8 | BF16 | License Amazon Ergo is a frontier open-weights model for software engineering and agentic workflows. Ergo is designed to tackle complex, long-running tasks while being fast and cost efficient. Ergo is a 1.1 trillion parameter mixture-of-experts model with 55 billion active parameters and a 1M-token context window. ## Highlights - **Software engineering:** 74.2% on DeepSWE, 31.5% on FrontierSWE v2, 46.2% on Terminal-Bench 4.0, and 65.4% on FMR-Bench AI SWE, our internal benchmark of real engineering tasks. - **Speed:** Over 400 output tokens per second on Amazon Bedrock. Turbo mode reaches 2,200 and is available in limited preview, with pricing to be announced later. - **Safety:** Evaluated for release under Amazon's Frontier Model Safety Framework. For more information, refer to the forthcoming Ergo Frontier Model Safety Report. ## Get started **Amazon Bedrock.** Ergo is available on [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) at $1 per million input tokens, $0.03 per million cached input tokens, and $3 per million output tokens, at over 400 output tokens per second. Zero data retention: Amazon does not store your prompts or outputs, and never uses them to train models. Ergo runs on the AWS Nitro System with zero operator access. **Your own hardware.** [SGLang](https://docs.sglang.io/cookbook/autoregressive/Amazon/Ergo) and [vLLM](https://recipes.vllm.ai/Amazon-FMR/Ergo) support Ergo from day one. For inference or fine-tuning with Hugging Face Transformers, please use the BF16 checkpoint (`Amazon-FMR/Ergo-bf16`). | Precision…",
+      "discussions": [
+        {
+          "title": "2-bit Ergo, 391 GiB: 11 tok/s on two GPUs, 3 tok/s on a MacBook",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo/discussions/29",
+          "author": "konstantinnikol",
+          "numComments": 3,
+          "excerpt": "Made a smaller Ergo: the most-used 20% of experts stay as Amazon released them, the rest go to ~2-bit. 391 GiB instead of 583. - 2× RTX PRO 6000: 11.3 tok/s (release: 5.8) - MacBook Pro M5 Max with 3 NVMe drives: 3.1 tok/s (release: 2.4) - Cost: prose perplexity +5.7%, the same top token as the release 89% of the time It runs on our engine only (not GGUF), streaming experts from SSD. https://huggingface.co/argonautlabsai/Ergo-2bit-Argodrive Dropping 1.1T Ergo onto 2x RTX PRO 6000 (192 GB VRAM total) with SSD expert streaming changes the cloud rental economics dramatically compared to full-mem…",
+          "createdAt": "2026-12-05T05:30:27.000Z"
+        },
+        {
+          "title": "What happened when we gave Ergo a filmmaking brief",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo/discussions/28",
+          "author": "lecinema",
+          "numComments": 1,
+          "excerpt": "We gave Ergo a camera setup guide and access to LeCinema Studio, with no storyboard or shot list. It built a short film around an astronaut, kept 20 of 27 generated clips, and turned 100 seconds of source footage into two minutes of edited video. Ergo ran in OpenCode and operated Studio through the browser. Agent execution cost $3.03, or an estimated $19.68 including measured media generation. This was one run, not a controlled benchmark against Opus 5.5. [Both films and the full breakdown on LeCinema’s LinkedIn](https://www.linkedin.com/pulse/one-brief-two-ai-directors-amazon-ergo-vs-opus-55…",
+          "createdAt": "2026-12-04T21:54:48.000Z"
+        },
+        {
+          "title": "Checking the Frontier Log's own numbers against published references",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo/discussions/27",
+          "author": "amberli1222",
+          "numComments": 1,
+          "excerpt": "The Frontier Log reports 22 benchmark figures for Ergo. We tried to match each one against an independently published source (the originating vendor's report, Artificial Analysis, or a public leaderboard entry). Two of the 22 matched. To be fair: several of the remaining 20 are probably unpublished internal evaluations, which is a legitimate thing for a vendor to report. The issue is that a reader can't verify them, and the chart placing Ergo at #2 in its class omits a model that, once included, moves it to #3. Happy to be corrected — if there's a public source for any figure we marked unveri…",
+          "createdAt": "2026-12-04T10:44:39.000Z"
+        }
+      ]
+    },
+    "hf:baidu/Unlimited-SVG": {
+      "source": "hf",
+      "modelId": "baidu/Unlimited-SVG",
+      "title": "baidu/Unlimited-SVG",
+      "url": "https://huggingface.co/baidu/Unlimited-SVG",
+      "pipeline_tag": "image-text-to-text",
+      "tags": [
+        "图文多模态",
+        "视觉语言",
+        "自定义代码"
+      ],
+      "modelCard": "--- pipeline_tag: image-text-to-text tags: - baidu - vision-language license: mit library_name: transformers --- Unlimited SVG Works Unlimited SVG Works: Trace On — Projection of Visual Worlds into SVG-Anything. ## Release - [2026/12/01] 🤝 Thanks to [AK](https://x.com/_akhaliq) and [Hugging Face](https://huggingface.co/) for creating a demo for us. It is now available at [Hugging Face Spaces](https://huggingface.co/spaces/akhaliq/Unlimited-SVG-ZeroGPU). - [2026/12/01] 🤝 Thanks to the [ModelScope community](https://github.com/modelscope) for their support. Our model is now available at [ModelScope](https://modelscope.cn/models/baidu/Unlimited-SVG). - [2026/12/01] 🚀 We present [Unlimited-SVG](https://github.com/baidu/Unlimited-SVG/), a multimodal model that redraws any image as a structured, editable SVG using just 0.5B activated parameters. ## Overview Generating a complete SVG for a complex image often exceeds 10,000 tokens—a long-context regime where large models quickly become slow and prohibitive. Built on DeepSeek-OCR, Unlimited SVG breaks this bottleneck from both ends. On the input side, DeepEncoder compresses an entire 2048 × 2048 image into just 1024 vision tokens while preserving fine details such as small text, thin strokes, and exact spatial coordinates—dramatically shrinking the visual prefix before decoding even begins. On the decoding side, its mixture-of-experts (MoE) architecture activates only ~0.5B parameters per token. Minimal visual prefix meets sparse active compute: Unlimited SVG sustains real-time generation well past 10,000 tokens—making long-horizon, complex SVG conversion practical on a compact, locally deployable model rather than relying on heavy frontier APIs like GPT-6.2 Astra and Claude Fable 5.2. ## Inference Run from the repository root on x86-64 Linux with `uv`, a compatible NVIDIA driver, and a free BF16-capable GPU. Use the Hugging Face model `baidu/Unlimited-SVG`, which supports 2048 × 2048 global inference. Both examples use `I…",
+      "discussions": [
+        {
+          "title": "Meh Quality",
+          "url": "https://huggingface.co/baidu/Unlimited-SVG/discussions/5",
+          "author": "Merhabalar",
+          "numComments": 2,
+          "excerpt": "It can only handle landscapes and similar images where attention to detail isn't essential. Otherwise, it can't even recreate a very simple 2D anime face with no shading or complex shapes. poor",
+          "createdAt": "2026-12-02T17:42:11.000Z"
+        },
+        {
+          "title": "This thing must be incredible for creating background in 2d scenes",
+          "url": "https://huggingface.co/baidu/Unlimited-SVG/discussions/4",
+          "author": "gmm89m",
+          "numComments": 1,
+          "excerpt": "Title",
+          "createdAt": "2026-12-01T19:38:52.000Z"
+        },
+        {
+          "title": "ComfyUI Nodepack",
+          "url": "https://huggingface.co/baidu/Unlimited-SVG/discussions/2",
+          "author": "nynxz",
+          "numComments": 3,
+          "excerpt": "Hello, thank you for the awesome model! I have implemented a ComfyUI Nodepack so users can generate SVG's using ComfyUI's model loading and speed ups! Nodepack: https://github.com/Nynxz/ComfyUI-UnlimitedSVG Converted Models: https://huggingface.co/nynxz/Unlimited-SVG how to get the painting process video other than just the final result , that is the most fun part of this project > how to get the painting process video other than just the final result , that is the most fun part of this project Next to the Download SVG, there will be an Export GIF button.",
+          "createdAt": "2026-12-01T07:08:28.000Z"
+        }
+      ]
+    },
+    "hf:unsloth/Qwen4-35B-A3B-GGUF": {
+      "source": "hf",
+      "modelId": "unsloth/Qwen4-35B-A3B-GGUF",
+      "title": "unsloth/Qwen4-35B-A3B-GGUF",
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "pipeline_tag": "image-text-to-text",
+      "tags": [
+        "图文多模态",
+        "GGUF 量化",
+        "对话"
+      ],
+      "modelCard": "--- license: apache-2.0 pipeline_tag: image-text-to-text base_model: - Qwen/Qwen4-35B-A3B tags: - unsloth - qwen - qwen4_moe --- # Read our How to [Run Qwen4-35B-A3B Guide!](https://unsloth.ai/docs/models/qwen4) Unsloth Dynamic v3.1 GGUFs achieve superior accuracy for local inference. Qwen4’s Engram offloads to SSD, reducing RAM/VRAM use. Unsloth Desktop automates this, enabling 3-bit GGUF run on 18GB RAM. You can swap n-grams. Engram Guide MTP (optional) is built into every quant for faster inference. Read MTP Guide To run, use Unsloth Desktop app or llama.cpp. See Qwen4-35B-A3B running in Unsloth Desktop: --- # Qwen4-35B-A3B Since the release of Qwen3.8-Flash-Next, the community has embraced the Qwen4 architecture with remarkable creativity. Built for efficient inference, the Qwen4 architecture has already found its way into a wide range of new use cases through community-driven work, especially in local, self-hosted deployment. Meanwhile, we've been pushing hard to unlock the full potential of this next-generation architecture, culminating in [Qwen4-Max](https://qwen.ai/blog?id=qwen4-max), the flagship of the Qwen4 series: an ultra-sparse model designed for long-horizon agentic applications, with cost-effectiveness optimized across the board. Building on the same architecture and training techniques, the Qwen4 open model series is now on its way, making the latest advances in Qwen's frontier AI available to an ever-wider community. ## Qwen4 Highlights Qwen4 features the following enhancement: - **Efficient model architecture design**: Built on a hybrid of linear attention and sparse attention, the Qwen4 architecture delivers outstanding efficiency in long-sequence scenarios — with faster inference and a drastically reduced cache footprint, enabling a native 1,000,000-token context window. Combined with n-gram embeddings, the architecture improves model quality without extra compute or accelerator memory overhead. - **Significantly enhanced long-horizon agentic c…",
+      "discussions": [
+        {
+          "title": "Qwen4-35B-A3B now runs locally in Unsloth Desktop! 🚀",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/discussions/5",
+          "author": "shimmyshimmer",
+          "numComments": 7,
+          "excerpt": "Hey everyone! You can now run **Qwen4-35B-A3B** locally in the latest **Unsloth Desktop**. The GGUFs include built-in MTP speculative decoding, and Unsloth can offload the Engram table to SSD when memory is tight. On Apple Silicon, you can also load our **4-bit MLX quant** directly in Unsloth Desktop. - [Unsloth Desktop on GitHub](https://github.com/unslothai/unsloth) - [Qwen4-35B-A3B 4-bit MLX quant](https://huggingface.co/unsloth/Qwen4-35B-A3B-MLX-4bit) - [Our guide to running Qwen4 locally](https://unsloth.ai/docs/models/qwen4) Here’s another look at Qwen4 running in Unsloth Desktop from o…",
+          "createdAt": "2026-12-04T03:05:02.000Z"
+        },
+        {
+          "title": "4060ti 16G + 64G 内存测试",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/discussions/33",
+          "author": "aswordok",
+          "numComments": 1,
+          "excerpt": "@echo off cd /d G:\\llama\\llama-b13002-bin-win-cuda-13.5-x64 llama-server ^ -m ../Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf ^ --mmproj ../mmproj-f16.gguf ^ --no-mmproj-offload ^ -ngl 999 ^ --n-cpu-moe 8 ^ --moe-cache-mib 6144 ^ -b 2048 ^ -ub 512 ^ -c 32768 ^ -fa on ^ --cache-type-k q4_0 ^ --cache-type-v q4_0 ^ --spec-type draft-mtp ^ --spec-draft-n-max 1 ^ --load-mode mmap ^ --lazy-mode on ^ -ot per_layer_token_embd=CPU ^ -np 1 ^ -t 14 ^ --port 8080 ^ --sleep-idle-seconds 600 ^ --image-min-tokens 1024 pause -t 14 是CPU物理内核，不是线程，在任务管理器 -- CPU 下面可以看到。 速度测试，两次会话： 你好 请写一篇关于量子计算的科普文章，约 500 字 log …",
+          "createdAt": "2026-12-05T05:56:23.000Z"
+        },
+        {
+          "title": "Tool calling loops",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/discussions/32",
+          "author": "MrUhu",
+          "numComments": 5,
+          "excerpt": "I just had the time to test the model in some bugs I made out in my Codebase. Implementing, reasoning, sparring all fine with this model - I'm impressed for now. But - and I do not know if this is due to the Q4_K_XL quant - debugging is am not really possible with this model. Roughly 80% of my tries involved the model figuring out what the problem is, going completely silent (no thinking, no presentation of next steps) and just calling the same test script again and again. Even commenting on the behaviour only made the model acknowledge the looping problem and then doing the same tests again.…",
+          "createdAt": "2026-12-04T23:06:14.000Z"
+        }
+      ]
+    },
+    "hf:thinkingmachines/Inkling-2-Mini": {
+      "source": "hf",
+      "modelId": "thinkingmachines/Inkling-2-Mini",
+      "title": "thinkingmachines/Inkling-2-Mini",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "pipeline_tag": "image-text-to-text",
+      "tags": [
+        "图文多模态",
+        "对话",
+        "MoE 架构"
+      ],
+      "modelCard": "--- license: apache-2.0 license_link: https://www.apache.org/licenses/LICENSE-2.0 pipeline_tag: image-text-to-text tags: - conversational - image-text-to-text - moe library_name: transformers --- # Inkling 2 Mini Playground | Tinker Cookbook ## 1. General Information Inkling 2 Mini is a general-purpose multimodal model that accepts text and image inputs and generates text outputs. It is intended for use in English and other languages, and across multiple coding languages. The model is designed to be used by developers building AI-powered applications, including agentic and tool-use systems, coding assistants, chatbots, and retrieval-augmented generation systems, and is suitable for general-purpose conversational use, instruction-following, and other natural language and visual tasks. It is released with open weights to support research, fine-tuning and integration into third-party products by downstream developers. **Languages:** English, general multilingual support **Model provider:** Thinking Machines Lab, Inc. **Date of release:** November 20, 2026 **License:** Apache 2.0 [Model Acceptable Use Policy](https://thinkingmachines.ai/model-acceptable-use-policy/) ## 2. Getting Started The weights are available for download through Hugging Face [here](https://huggingface.co/thinkingmachines/Inkling-2-Mini). Developers can also access the model using the Tinker fine-tuning platform, which provides API access. * For accessing our model via Tinker, you can get started by referring to the Tinker Cookbook [here](https://github.com/thinking-machines-lab/tinker-cookbook), and installing the tml-renderers package [here](https://pypi.org/project/tml-renderers/). * Tinker playground also provides inference-only access to the model [here](https://tinker.thinkingmachines.ai/playground). ### Required hardware The model is distributed as a single checkpoint of about 20GB, in mixed NVFP4 and MXFP8 precisions. Given its small size, it is possible to run this checkpoint on local AI c…",
+      "discussions": [
+        {
+          "title": "Guidance for RL fine-tuning Inkling 2 Mini at 100k to 262k tokens per sequence (8x H100)",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/discussions/96",
+          "author": "forwards",
+          "numComments": 3,
+          "excerpt": "We RL-train Inkling 2 Mini (GSPO + LoRA) on long agentic rollouts, 100k to 262k tokens per training sequence, on 8x H100 80GB with SkyRL PR #2730's Megatron path (TP8/EP8 + sequence parallel; BF16 rollout experts in vLLM). Rollouts at 262k work in vLLM. Training does not: 1. Logits: final_logit_softcapping=30 makes #2730 refuse the fused linear cross-entropy head, so a 262k row materializes [S, V/TP] logits in BF16 plus an fp32 buffer (about 37 GiB per GPU at TP8). Do you train with a softcap-aware fused or chunked LM head? 2. Attention: transformers' Inkling2Loop is eager-only, and FlexAtten…",
+          "createdAt": "2026-12-05T07:39:31.000Z"
+        },
+        {
+          "title": "Inkling-2-Mini has great reasoning, but struggles with other languages",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/discussions/95",
+          "author": "Kamil21322",
+          "numComments": 2,
+          "excerpt": "I've been really impressed with Inkling-2-Mini, especially its reasoning and problem-solving abilities. It's genuinely a very capable model. However, I've noticed that its language quality is quite uneven. It performs well in English, but struggles a lot when responding in other languages. Turkish is a good example: the wording often feels unnatural, sentences can be grammatically awkward, and sometimes the model struggles to express its thoughts clearly. It's a bit frustrating because the model seems capable of understanding complex problems and reasoning through them, but it can't always co…",
+          "createdAt": "2026-12-05T02:26:36.000Z"
+        },
+        {
+          "title": "Bug: Unable to start on H200 TP 1",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/discussions/94",
+          "author": "jtvino",
+          "numComments": 3,
+          "excerpt": "Unable to start on H200 with one TP using vllm/vllm-openai:inkling-2-mini container image. Running with settings suggested [here](https://recipes.vllm.ai/thinkingmachines/Inkling-2-Mini) that says `Inkling 2 Mini runs on NVIDIA Blackwell (B200, GB200, B300, GB300), Hopper (H100, H200) and DGX Spark` ``` vllm serve thinkingmachines/Inkling-2-Mini \\ --tensor-parallel-size 1 \\ --reasoning-parser inkling \\ --speculative-config '{\"method\":\"dspark\",\"num_speculative_tokens\":7,\"draft_sample_method\":\"probabilistic\"}' ``` Getting error ``` EngineCore pid=573) WARNING 12-04 19:10:04 [kv_cache_planning.p…",
+          "createdAt": "2026-12-04T19:19:28.000Z"
+        }
+      ]
+    },
+    "hf:ibm-granite/granite-docling-v2-2b": {
+      "source": "hf",
+      "modelId": "ibm-granite/granite-docling-v2-2b",
+      "title": "ibm-granite/granite-docling-v2-2b",
+      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+      "pipeline_tag": "image-text-to-text",
+      "tags": [
+        "图文多模态",
+        "对话",
+        "含评测结果"
+      ],
+      "modelCard": "--- license: apache-2.0 library_name: transformers pipeline_tag: image-text-to-text base_model: ibm-granite/granite-4.0-1b base_model_relation: finetune language: - en - zh - ja - ko - ar - de - es - fr - it - nl - pl - pt tags: - granite - docling - doclang - ocr - document-parsing - document-conversion - layout-analysis - table-recognition - formula-recognition - vllm - mlx --- Granite Docling V2 2B Lean on compute, rich in structure: any page becomes DocLang, with text, tables, formulas, layout and every picture described. 📄 Technical report · 📊 Benchmark Explorer · 🤗 Demo · 🦆 Docling · ⚡ 500M sibling **Granite Docling V2 2B** is a compact vision-language model that converts a page image into **DocLang**, a markup language that records each element's type, position and reading order along with its content. One generation gives you headings, paragraphs, lists, tables with merged and header cells, LaTeX formulas, code, pictures with their captions and the text printed inside them, and page headers and footers. You can export the result to Markdown, HTML or JSON with [`docling-core`](https://github.com/docling-project/docling-core). It succeeds [SmolDocling](https://huggingface.co/docling-project/SmolDocling-256M-preview) and [Granite-Docling 258M](https://huggingface.co/ibm-granite/granite-docling-258M), from the Docling team at IBM. - 🏆 **Top accuracy**: 95.8% content 1 − NED pooled over 20,502 pages from ten benchmarks, ahead of every system we compared, including models more than twice its size. The edit distance falls from 23.3% with Granite-Docling 258M to 4.2%, more than five times lower. - 🧱 **Structure is part of the output**: every element carries its type and bounding box. Tables keep their full cell structure, and inline math, sub- and superscripts are marked inside the text. - 🖼️ **Pictures are read, not skipped**: each picture keeps its type, its caption and the text printed inside it; the `[ ]` prompt adds a description. - 🎯 **Prompt for only what yo…",
+      "discussions": [
+        {
+          "title": "OCR accuracy issues on clean book scans: incorrect dehyphenation, dialogue normalization, and skew-induced text omissions",
+          "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b/discussions/2",
+          "author": "coder543",
+          "numComments": 1,
+          "excerpt": "I tested Granite Docling V2 2B against several other OCR models, and Granite had a surprisingly high error rate on very cleanly scanned printed text. The source material is an older science fiction novel that I was converting to digital text for personal use. I am providing a limited number of page scans solely for technical evaluation, criticism, and reproducibility of the reported OCR issues. Full-page scans are necessary because cropping or substituting the text would not reliably reproduce the observed failures. I believe this limited use constitutes fair use. I reproduced these issues ex…",
+          "createdAt": "2026-12-01T14:57:45.000Z"
+        },
+        {
+          "title": "Sub-1-Bit E8 + INT4 Quantized Release (1.26 GB / 4.05x compression) with Lean 4 Formal Drift Bounds",
+          "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b/discussions/1",
+          "author": "MarkovEfim",
+          "numComments": 1,
+          "excerpt": "Hi IBM Granite & Docling team! 👋 Thank you for releasing **granite-docling-v2-2b** — it's an awesome compact VLM for document layout and DocTags parsing. I've published a sub-1-bit / INT4 compressed version designed for low-RAM CPUs and edge GPUs: 👉 **[MarkovEfim/granite-docling-v2-2b-V-CORE-L1](https://huggingface.co/MarkovEfim/granite-docling-v2-2b-V-CORE-L1)** ### Key Compression & Verification Highlights - **Disk Size:** `5,118.5 MB` → **`1,264.7 MB`** (**4.05× compression**) - **Peak Memory Footprint:** **`2.59 GB` RAM / VRAM** (runs on CPU AVX2/NEON and CUDA) - **Hybrid Lattice Precisio…",
+          "createdAt": "2026-12-01T01:35:24.000Z"
+        }
+      ]
+    },
+    "hf:prism-ml/Ternary-Bonsai-2.5-27B-GGUF": {
+      "source": "hf",
+      "modelId": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "title": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "pipeline_tag": "text-generation",
+      "tags": [
+        "文本生成",
+        "GGUF 量化",
+        "对话"
+      ],
+      "modelCard": "--- license: apache-2.0 library_name: llama.cpp pipeline_tag: text-generation tags: - ternary - 2-bit - gguf - llama-cpp - cuda - metal - on-device - hybrid-attention - agentic - tool-calling - speculative-decoding - mtp - prismml - bonsai base_model: - Qwen/Qwen3.8-27B --- Prism ML Website | Whitepaper | Demo & Examples | Discord # Ternary Bonsai 2.5 27B — GGUF A 27B ternary model built for agents, for llama.cpp (CUDA, Metal, CPU) > **\\~9×** smaller than FP16 | **FP16-level** agentic tool calling | **90%** of FP16 agentic coding | the **strongest agentic model under 10 GB** Ternary Bonsai 2.5 27B is the agentic release of the Ternary Bonsai 27B line. It keeps the Qwen3.8-27B hybrid-attention architecture and the ternary weight format of Bonsai 2, so it is still **1.76 bits per weight** and **5.93 GB**, against 53.8 GB for the FP16 model. This release targets long-horizon, tool-driven work. ## Highlights - **FP16-level agentic tool calling at one ninth of the size**: across five tool-calling benchmarks (τ²-Bench, τ³-Bench, BFCL v3, BFCL v4, and AppWorld), Bonsai 2.5 averages **77.2**, against **77.7** for FP16 — essentially indistinguishable from full precision - **90% of FP16 on agentic coding, up from 63% for Bonsai 2**: on Terminal-Bench 2.1, SWE-bench Verified, and DeepSWE, DeepSWE rises from 0 to **27.0**, SWE-bench Verified from 60.8 to **75.6**, and Terminal-Bench 2.1 from 52.8 to **60.1** - **The strongest agentic model under 10 GB**: the smallest of the low-bit GGUF builds of Qwen3.8-27B we compare against, and it leads every build under 10 GB on both tool calling and agentic coding. Against GSQ-RCO IQ3_XXS, which is 1.7× larger, it is ahead on tool calling (77.2 vs. 75.3) and close on coding (54.2 vs. 55.5) - **General capability stays close to FP16**: averaged over five categories (16 benchmarks), Bonsai 2.5 scores **82.1** against 84.3 for FP16 - **Multi-token prediction (MTP) variants**: the MTP variants include a draft head that speeds up decode by **…",
+      "discussions": [
+        {
+          "title": "Can do qwen4 35B A3B pls",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/discussions/37",
+          "author": "jezzza1401",
+          "numComments": 8,
+          "excerpt": "Can do qwen4 35B A3B pls +1 💘 +1",
+          "createdAt": "2026-12-05T00:32:01.000Z"
+        },
+        {
+          "title": "Westjet teléfono republica dominicana | ¿Cómo se llama Westjet?",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/discussions/36",
+          "author": "Sadfafdf",
+          "numComments": 1,
+          "excerpt": "This comment has been hidden",
+          "createdAt": "2026-12-03T09:33:23.000Z"
+        },
+        {
+          "title": "Ternary-Bonsai-2.5-27B on RTX 3080 12GB ~130 tok/s decode, ~1255 t/s prefill",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/discussions/35",
+          "author": "jmferrete",
+          "numComments": 1,
+          "excerpt": "Hello!, Just wanted to share these stats with you and give you the thank you for the great work you're doing. I've been following your Ternary models since the first version of Bonsai. The quality, performance and, most importantly, resource efficiency of your Ternary Bonsai 2.5 are AWESOME. Here's what I get with my setup: Processing: ``` [41441] 0.10.071.302 I slot operator(): id 0 | task 0 | cached n_tokens = 2048, memory_seq_rm [2048, end) [41441] 0.11.642.853 I slot print_timing: id 0 | task 0 | prompt processing, n_tokens = 4096, progress = 0.06, t = 3.27 s / 1251.33 tokens per second […",
+          "createdAt": "2026-12-02T15:03:04.000Z"
+        }
+      ]
+    },
+    "hf:kandinskylab/Kandinsky-ImageSR-2.0": {
+      "source": "hf",
+      "modelId": "kandinskylab/Kandinsky-ImageSR-2.0",
+      "title": "kandinskylab/Kandinsky-ImageSR-2.0",
+      "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
+      "pipeline_tag": "image-to-image",
+      "tags": [
+        "图像超分"
+      ],
+      "modelCard": "--- license: mit library_name: diffusers pipeline_tag: image-to-image tags: - super-resolution - image-super-resolution - kandinsky - image-to-image - diffusers --- # Kandinsky ImageSR 2.0 A Diffusers bundle for native-resolution enhancement (×1) and ×2/×4 upscaling. The BF16 transformer includes precomputed zero-text conditioning and visual modulation for 26 timesteps. The transformer takes 7.39 GiB on disk. [Run the demo](https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo) · [GGUF Q8_0](https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-GGUF) · [INT8 ConvRot](https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-INT8-ConvRot) · [W4A8 ConvRot](https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-W4A8-ConvRot) · [ComfyUI node](https://registry.comfy.org/nodes/kandinsky-imagesr) For video upscaling, see **Kandinsky 6.0 Video Super-Resolution**. [Demo](https://huggingface.co/spaces/kandinskylab/Kandinsky-6.0-VSR-Demo) · [Model](https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers) · [GitHub](https://github.com/kandinskylab/kandinsky-video-sr) ## Use with ComfyUI Search for **Kandinsky ImageSR 2.0** in ComfyUI Manager or run `comfy node registry-install kandinsky-imagesr`. Restart ComfyUI and open the example workflow from the [ComfyUI setup guide](https://github.com/kandinskylab/kandinsky-image-sr/tree/main/comfyui). The loader downloads this BF16 model on first use. ## Inference Install PyTorch for your CUDA version, then install the ImageSR runtime with support for baked visual modulation. ```bash pip install \"kandinsky-image-sr @ https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-GGUF/resolve/main/python/kandinsky_image_sr-1.1.1-py3-none-any.whl\" ``` ```python import torch from kandinsky_image_sr import KandinskyImageSRPipeline pipe = KandinskyImageSRPipeline.from_pretrained( \"kandinskylab/Kandinsky-ImageSR-2.0\", dtype=torch.bfloat16, ).to(\"cuda\") image = pipe(\"input.png\", upscale_factor=1, c…",
+      "discussions": [
+        {
+          "title": "GGUF?",
+          "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0/discussions/5",
+          "author": "Thecodemind",
+          "numComments": 5,
+          "excerpt": "Anyone here can create a GGUF version? Hello! Check out our official GGUF verision https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-GGUF > Hello! > Check out our official GGUF verision > https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-GGUF Hello, thanks a lot for your work, is it possible also to release an int8 convrot version ? Thanks you",
+          "createdAt": "2026-11-28T03:00:45.000Z"
+        },
+        {
+          "title": "noise",
+          "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0/discussions/4",
+          "author": "JNK333",
+          "numComments": 4,
+          "excerpt": "does the model always remove the noise? sometimes i would like a higher resolution but to keep some of the noise/film grain of a image to maintain a certain style/aesthetic just make a post image edit in any image model for this I asked a question not for a work around, there main ways to added grain in post, I just want to know if I'll always need that step",
+          "createdAt": "2026-11-27T05:36:44.000Z"
+        }
+      ]
+    },
+    "hf:google/cellgemma-e4b": {
+      "source": "hf",
+      "modelId": "google/cellgemma-e4b",
+      "title": "google/cellgemma-e4b",
+      "url": "https://huggingface.co/google/cellgemma-e4b",
+      "pipeline_tag": "text-generation",
+      "tags": [
+        "文本生成"
+      ],
+      "modelCard": "--- library_name: transformers license: apache-2.0 license_link: https://ai.google.dev/gemma/apache_2 pipeline_tag: text-generation base_model: - google/gemma-4-E4B-it tags: - biology - single-cell - transcriptomics - perturbation-prediction - gene-expression - gemma4 --- Hugging Face | GitHub | Launch Blog | Documentation License : Apache 2.0 | Authors : Google DeepMind ### Description CellGemma is a lightweight, open model built by Google DeepMind on the Gemma 4 E4B architecture, fine-tuned for predicting cellular responses to perturbations. CellGemma is designed to process baseline gene expression together with perturbational information. CellGemma is a non-conversational model. It uses the Gemma 4 E4B architecture and extends the base tokenizer vocabulary with human protein-coding gene symbols. It was pre-trained on non-perturbation single-cell RNA-seq data from scBaseCount, HCA, and CellxGene on tasks such as cell type annotation, then fine-tuned on 10 public perturbation datasets spanning small-molecule treatments, single and combinatorial CRISPR perturbations, cytokines, and clinical studies. Rather than predicting the full response, CellGemma predicts the residual from a mean-shift baseline. The mean shift captures responses shared across perturbations, so CellGemma only needs to predict the perturbation-specific responses that are not shared. A single CellGemma checkpoint covers all datasets and perturbation types, while the ExpressionDecoders are dataset-specific. CellGemma operates as a two-stage system: - Stage 1 (`CellGemma`): A decoder-only language model with an extended gene-native vocabulary that predicts ranked residual differentially expressed genes (`+GENE` for upregulated, `-GENE` for downregulated). - Stage 2 (`ExpressionDecoder`): Lightweight dataset-specific MLP decoders (`decoders/ /`) that map Stage 1 ranked gene outputs and baseline expression into continuous post-perturbation gene expression and log-fold change (LFC) vectors. This reposi…",
+      "discussions": [
+        {
+          "title": "OncoBench-V2R: Auditing CellGemma-E4B LUAD drug predictions against 1,155 wet-lab Tahoe-100M lung profiles, 5 OOD GEO studies & 577 human patients",
+          "url": "https://huggingface.co/google/cellgemma-e4b/discussions/25",
+          "author": "pranay5353",
+          "numComments": 4,
+          "excerpt": "Following up on our earlier `google/cellgemma-e4b` primary human LUAD TME study (`10.5281/zenodo.24782920`), we just completed **OncoBench-V2R** — a systematic virtual-to-real ground-truth audit testing every `CellGemma-E4B` lung cancer prediction against: 1. **1,155 real wet-lab `Tahoe-100M` single-cell lung perturbation profiles** (15 human lung cancer lines [11/15 `KRAS`-mut, 6/15 `KRAS+STK11`] x 16 drugs x 3 doses: `0.05 / 0.5 / 5.0 uM`) 2. **5 strictly out-of-distribution (OOD) NCBI GEO wet-lab bulk RNA-seq & in-vivo PDX cohorts** (`GSE271504`, `GSE283634`, `GSE335846`, `GSE309929`, `GSE…",
+          "createdAt": "2026-12-05T04:42:27.000Z"
+        },
+        {
+          "title": "Pre-registered 8-decoder domain-shift audit & 6-lineage/8-donor immunome atlas of google/cellgemma-e4b on primary human vitiligo cohorts",
+          "url": "https://huggingface.co/google/cellgemma-e4b/discussions/24",
+          "author": "re-cep",
+          "numComments": 3,
+          "excerpt": "Hi CellGemma team and community — thank you for open-sourcing `google/cellgemma-e4b` under Apache 2.0! We ran a 6-stage series of **pre-registered, reproducible evaluations** of `google/cellgemma-e4b` (Apple M3 Pro MPS, `bfloat16`, exact official prompt template + Stage-2 `ExpressionDecoder`s, `do_sample=True`, `temperature=0.7`, `max_new_tokens=512`) covering **8 of the 13 pretrained decoders** (`parse`, `dong`, `tahoe`, `l1000`, `emeraldbay`, `sciplex`, `jurkat`, `tisch`) across three primary human vitiligo cohorts (`GSE272551`, `GSE231794` [135,256 single PBMCs across 6 lineages and 8 indi…",
+          "createdAt": "2026-12-04T21:22:21.000Z"
+        },
+        {
+          "title": "Greedy decoding collapses to \"+\" genes only for some prompts (3.6% of our runs); 2 isolated cases reproduce on CPU in float32",
+          "url": "https://huggingface.co/google/cellgemma-e4b/discussions/23",
+          "author": "aclisham",
+          "numComments": 8,
+          "excerpt": "### Summary With `google/cellgemma-e4b` and greedy decoding, some runs reach a point where the sign pattern breaks. Before that point the output alternates \"+GENE -GENE\" as expected. After it, the model emits \"+\" genes only. In 278 of 8,448 runs the model then ended the output with its own end-of-sequence token (no \"-\" gene appears after the break in 275 of those 278). In 27 runs it never ended the output and the run went to the 8,192 token limit. That is 305 runs, 3.6% of the total. We do not know whether the 278 shorter outputs are defects or legitimate lists. We know only that their sign p…",
+          "createdAt": "2026-12-04T06:23:20.000Z"
+        }
+      ]
+    },
+    "hf:Qwen/Qwen4-35B-A3B-FP8": {
+      "source": "hf",
+      "modelId": "Qwen/Qwen4-35B-A3B-FP8",
+      "title": "Qwen/Qwen4-35B-A3B-FP8",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+      "pipeline_tag": "image-text-to-text",
+      "tags": [
+        "图文多模态"
+      ],
+      "modelCard": "--- base_model: - Qwen/Qwen4-35B-A3B library_name: transformers license: apache-2.0 pipeline_tag: image-text-to-text --- # Qwen4-35B-A3B-FP8 > [!Note] > This repository contains FP8-quantized model weights and configuration files for the post-trained model in the Hugging Face Transformers format. > > These artifacts are compatible with Hugging Face Transformers, vLLM, SGLang, TokenSpeed, etc. > [!Tip] > For users seeking managed, scalable inference without infrastructure maintenance, the official Qwen API service is provided by [Qwen Cloud](https://www.qwencloud.com). > > In particular, **Qwen4-35B-A3B** is served under the model name `qwen4-35b-a3b`, with more production features, e.g., official built-in tools. For more information, please refer to the [Qwen4-35B-A3B Overview](https://www.qwencloud.com/models/qwen4-35b-a3b). Since the release of Qwen3.8-Flash-Next, the community has embraced the Qwen4 architecture with remarkable creativity. Built for efficient inference, the Qwen4 architecture has already found its way into a wide range of new use cases through community-driven work, especially in local, self-hosted deployment. Meanwhile, we've been pushing hard to unlock the full potential of this next-generation architecture, culminating in [Qwen4-Max](https://qwen.ai/blog?id=qwen4-max), the flagship of the Qwen4 series: an ultra-sparse model designed for long-horizon agentic applications, with cost-effectiveness optimized across the board. Building on the same architecture and training techniques, the Qwen4 open model series is now on its way, making the latest advances in Qwen's frontier AI available to an ever-wider community. ## Qwen4 Highlights Qwen4 features the following enhancement: - **Efficient model architecture design**: Built on a hybrid of linear attention and sparse attention, the Qwen4 architecture delivers outstanding efficiency in long-sequence scenarios — with faster inference and a drastically reduced cache footprint, enabling a native 1,000…",
+      "discussions": [
+        {
+          "title": "🚀用5种消费级显卡本地部署Qwen4-35B-A3B！RTX 3060、3090、5060 Ti、5090 实测llama.cpp、SGLang，不同量化版本、显存占用、推理速度与真实代码质量！",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/discussions/8",
+          "author": "leo009",
+          "numComments": 1,
+          "excerpt": "视频⬇️ https://youtu.be/36ypaT9Q4Ac",
+          "createdAt": "2026-12-05T14:56:18.000Z"
+        },
+        {
+          "title": "dense",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/discussions/6",
+          "author": "invincibilul",
+          "numComments": 2,
+          "excerpt": "is there a dense version coming for qwen 4? I want to ask same question. This is optimized for speed and 1M context. Only 8+1 experts working sametime. Change the router and call 256 experts all together.",
+          "createdAt": "2026-12-04T16:03:37.000Z"
+        },
+        {
+          "title": "🚀深度实测Qwen-4-35B-A3B视频",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/discussions/5",
+          "author": "leo009",
+          "numComments": 1,
+          "excerpt": "https://youtu.be/z0cLhZJDZ-k",
+          "createdAt": "2026-12-04T14:33:32.000Z"
+        }
+      ]
+    }
+  }
+}

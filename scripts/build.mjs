@@ -262,22 +262,50 @@ function indexHtml() {
 function itemHtml(item, data) {
   const source = SOURCE_META[item.source];
   const title = `${item.title} · AI 热榜`;
-  const description = item.summary;
+  const description = item.what || item.summary;
   const pathName = `/i/${item.slug}.html`;
   const discuss =
     item.discussUrl && item.discussUrl !== item.url
       ? `<a class="btn" href="${escapeHtml(item.discussUrl)}" target="_blank" rel="noopener">HN 讨论</a>`
       : '';
-  const tags = item.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join('');
-  const metrics = item.metrics
+  const tags = (item.tags || [])
+    .map(
+      (tag) =>
+        `<a class="tag" href="../index.html?tag=${encodeURIComponent(tag)}">${escapeHtml(tag)}</a>`,
+    )
+    .join('');
+  const metrics = (item.metrics || [])
     .map(
       (metric) =>
         `<span class="metric">${escapeHtml(metric.label)} <strong>${escapeHtml(metric.value)}</strong></span>`,
     )
     .join('');
+  const what = item.what || item.summary;
+  const principle = item.principle
+    ? `<div class="item-section item-principle${item.principle === '原文未说明' ? ' is-muted' : ''}">
+        <span class="item-label">原理</span>
+        <p>${escapeHtml(item.principle)}</p>
+      </div>`
+    : '';
+  const whyHot = item.why_hot
+    ? `<p class="item-section item-why"><span class="item-label">为什么火</span>${escapeHtml(item.why_hot)}</p>`
+    : '';
+  const receptionEmpty =
+    !item.reception || item.reception === '暂无公开评价' || !item.reception_source;
+  const reception = item.reception
+    ? `<div class="item-section item-reception${receptionEmpty ? ' is-empty' : ''}">
+        <span class="item-label">圈内评价</span>
+        <span>${escapeHtml(item.reception)}</span>
+        ${
+          !receptionEmpty
+            ? `<a href="${escapeHtml(item.reception_source)}" target="_blank" rel="noopener">来源 ↗</a>`
+            : ''
+        }
+      </div>`
+    : '';
   const sharePayload = JSON.stringify({
     title: `${item.title} · AI 热榜`,
-    text: item.summary,
+    text: what,
     url: absolute(pathName),
   }).replace(/</g, '\\u003c');
 
@@ -297,15 +325,18 @@ function itemHtml(item, data) {
         </div>
         <div class="item-rank">#${item.rank}</div>
         <h1 class="item-title">${escapeHtml(item.title)}</h1>
-        <p class="item-summary">${escapeHtml(item.summary)}</p>
         <div class="item-metrics">${metrics}</div>
+        <p class="item-section item-what"><span class="item-label">是什么</span>${escapeHtml(what)}</p>
+        ${principle}
+        ${whyHot}
+        ${reception}
         <div class="item-actions">
           <a class="btn primary" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${escapeHtml(source.action)} ↗</a>
           ${discuss}
           <button class="btn" type="button" id="copyItemLink">复制分享链接</button>
         </div>
         <div class="item-footnote">
-          收录于 ${escapeHtml(data.date)} · ${escapeHtml(data.weekday)}，数据来自 ${escapeHtml(source.name)}。中文说明由机器翻译与规则整理生成，仅作导读，请以原文为准。
+          收录于 ${escapeHtml(data.date)} · ${escapeHtml(data.weekday)}，数据来自 ${escapeHtml(source.name)}。四段中文说明基于当日抓取材料生成，仅作导读，请以原文为准。
         </div>
       </article>
 
@@ -351,6 +382,25 @@ function itemHtml(item, data) {
 }
 
 /* ----------------------------- OG images ----------------------------- */
+
+function truncateHanText(text, max) {
+  const chars = [...String(text || '')];
+  let han = 0;
+  let out = '';
+  for (const char of chars) {
+    if (/\p{Script=Han}/u.test(char)) han += 1;
+    if (han > max) return `${out}…`;
+    out += char;
+  }
+  return out;
+}
+
+function deltaOgText(item) {
+  if (item.status === 'new') return 'NEW';
+  if (item.status === 'up') return `↑${item.delta}`;
+  if (item.status === 'down') return `↓${Math.abs(item.delta)}`;
+  return '—';
+}
 
 function wrapSvgText(text, maxWidth, fontSize, maxLines) {
   const tokens = String(text).match(/[A-Za-z0-9][A-Za-z0-9_.+\-/#@]*|\s+|[\s\S]/g) || [];
@@ -434,13 +484,14 @@ function ogBase({ accent, dateLabel, watermark }) {
 function itemOgSvg(item, data) {
   const source = SOURCE_META[item.source];
   const accent = source.color;
-  const pillText = `${source.name} · 第 ${item.rank} 名 · ${data.weekday}`;
+  const pillText = `${source.name} · 第 ${item.rank} 名 · ${deltaOgText(item)} · ${data.weekday}`;
   const pillWidth = [...pillText].reduce(
     (sum, char) => sum + (/[\u2e80-\u9fff]/.test(char) ? 22 : 12),
     34,
   );
   const titleLines = wrapSvgText(item.title, 1000, 56, 2);
-  const summaryLines = wrapSvgText(item.summary, 1030, 27, 3);
+  const principleText = truncateHanText(item.principle || item.what || item.summary, 40);
+  const summaryLines = wrapSvgText(principleText, 1030, 27, 3);
   const titleSvg = titleLines
     .map(
       (line, index) =>
@@ -468,6 +519,7 @@ function itemOgSvg(item, data) {
     <rect x="64" y="184" width="${pillWidth}" height="44" rx="12" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-opacity="0.35"/>
     <text x="${64 + pillWidth / 2}" y="213" text-anchor="middle" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="${accent}">${escapeXml(pillText)}</text>
     ${titleSvg}
+    <text x="64" y="420" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" letter-spacing="1.5" fill="#6c7a94">原理</text>
     ${summarySvg}
     <line x1="64" y1="548" x2="1136" y2="548" stroke="#94a3b8" stroke-opacity="0.14"/>
     <text x="64" y="590" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="20" font-weight="600" fill="#8b98b2">${escapeXml(metrics)}</text>

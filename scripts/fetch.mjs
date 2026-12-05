@@ -19,6 +19,7 @@ import {
   weekdayInTz,
   writeJson,
 } from './lib.mjs';
+import { buildRawForDate } from './raw.mjs';
 
 const MAX_ITEMS = 10;
 
@@ -636,6 +637,7 @@ async function main() {
   const generatedAt = new Date().toISOString();
 
   const payload = {
+    schema_version: 2,
     date: today,
     weekday: weekdayInTz(today),
     generatedAt,
@@ -656,6 +658,12 @@ async function main() {
   );
   for (const source of sources) {
     console.log(`  ${source.name}: ${source.items.length}`);
+  }
+  try {
+    const raw = await buildRawForDate(today, payload);
+    console.log(`[ai-hot] wrote raw/${today}.json (${Object.keys(raw.items).length} items)`);
+  } catch (error) {
+    console.error('[ai-hot] raw enrichment failed:', error.message);
   }
   console.log(`[ai-hot] project root: ${ROOT}`);
 }

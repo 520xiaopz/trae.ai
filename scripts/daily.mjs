@@ -39,6 +39,7 @@ function run(script) {
 
 try {
   run('fetch.mjs');
+  run('generate.mjs');
   run('build.mjs');
   if (process.env.AIHOT_DEPLOY === '1') {
     run('deploy.mjs');

@@ -17,7 +17,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,11 +25,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Fetch and build
+      - name: Fetch, generate and build
         env:
           SITE_URL: https://520xiaopz.github.io/trae.ai
+          GITHUB_TOKEN: ${{ github.token }}
+          GEN_BATCH_SIZE: 3
+          GEN_DELAY_MS: 46000
         run: |
           npm run fetch
+          npm run generate
           npm run build
       - uses: actions/upload-artifact@v4
         with:

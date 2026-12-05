@@ -24,9 +24,9 @@
           "url": "https://github.com/mattpocock/skills",
           "urlLabel": "GitHub",
           "tags": [
-            "Shell",
-            "Agent 工具",
-            "日榜"
+            "Agent",
+            "技能",
+            "开源"
           ],
           "metrics": [
             {
@@ -48,7 +48,16 @@
           },
           "prevRank": 1,
           "delta": 0,
-          "status": "same"
+          "status": "same",
+          "what": "面向编程智能体的技能集",
+          "principle": "用可组合的技能文件提供工程步骤，让智能体执行时保留调整空间",
+          "why_hot": "今日新增 694 Star",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 49,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.281Z"
         },
         {
           "id": "gh:thesysdev/openui",
@@ -61,9 +70,9 @@
           "url": "https://github.com/thesysdev/openui",
           "urlLabel": "GitHub",
           "tags": [
-            "TypeScript",
-            "生成式 UI",
-            "日榜"
+            "生成式界面",
+            "流式生成",
+            "开源"
           ],
           "metrics": [
             {
@@ -85,7 +94,16 @@
           },
           "prevRank": 2,
           "delta": 0,
-          "status": "same"
+          "status": "same",
+          "what": "生成式界面开发框架",
+          "principle": "用流式 OpenUI Lang 表达结构化界面，较 JSON 最多少用 67% token",
+          "why_hot": "今日新增 231 Star",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 34,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "gh:andrewyng/openworker",
@@ -98,9 +116,9 @@
           "url": "https://github.com/andrewyng/openworker",
           "urlLabel": "GitHub",
           "tags": [
-            "Python",
-            "Agent 工具",
-            "日榜"
+            "Agent",
+            "桌面应用",
+            "SDK"
           ],
           "metrics": [
             {
@@ -122,7 +140,16 @@
           },
           "prevRank": 3,
           "delta": 0,
-          "status": "same"
+          "status": "same",
+          "what": "桌面 AI 助手与 Harness SDK",
+          "principle": "用 Harness SDK 接入模型与工具，并以权限审批和 OpenShell 沙箱约束智能体操作",
+          "why_hot": "今日新增 297 Star",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 39,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "gh:Infisical/infisical",
@@ -135,9 +162,9 @@
           "url": "https://github.com/Infisical/infisical",
           "urlLabel": "GitHub",
           "tags": [
-            "TypeScript",
-            "AI 基础设施",
-            "日榜"
+            "密钥管理",
+            "安全",
+            "开源"
           ],
           "metrics": [
             {
@@ -159,7 +186,18 @@
           },
           "prevRank": 4,
           "delta": 0,
-          "status": "same"
+          "status": "same",
+          "what": "开源安全基础设施平台",
+          "principle": "通过密钥版本管理、轮换与泄漏防护，集中管理各环境的应用机密",
+          "why_hot": "今日新增 66 Star",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 47,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "gh:cursor/plugins",
@@ -172,9 +210,9 @@
           "url": "https://github.com/cursor/plugins",
           "urlLabel": "GitHub",
           "tags": [
-            "TypeScript",
-            "AI 编程工具",
-            "日榜"
+            "插件",
+            "开发工具",
+            "Agent"
           ],
           "metrics": [
             {
@@ -196,7 +234,16 @@
           },
           "prevRank": 5,
           "delta": 0,
-          "status": "same"
+          "status": "same",
+          "what": "Cursor 官方插件集合",
+          "principle": "用 .cursor-plugin/plugin.json 清单定义独立插件，使开发工具与工作流可按插件接入",
+          "why_hot": "今日新增 279 Star",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 40,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "gh:ChromeDevTools/chrome-devtools-mcp",
@@ -209,9 +256,10 @@
           "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
           "urlLabel": "GitHub",
           "tags": [
-            "TypeScript",
-            "MCP 工具",
-            "日榜"
+            "MCP",
+            "Agent",
+            "浏览器自动化",
+            "调试"
           ],
           "metrics": [
             {
@@ -233,7 +281,16 @@
           },
           "prevRank": 6,
           "delta": 0,
-          "status": "same"
+          "status": "same",
+          "what": "面向编程智能体的浏览器工具",
+          "principle": "通过 MCP 和 Puppeteer 控制并检查 Chrome，支持自动化、调试与性能分析",
+          "why_hot": "今日新增 158 Star",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 43,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "gh:TauricResearch/TradingAgents",
@@ -246,9 +303,9 @@
           "url": "https://github.com/TauricResearch/TradingAgents",
           "urlLabel": "GitHub",
           "tags": [
-            "TypeScript",
-            "AI 金融",
-            "日榜"
+            "Agent",
+            "金融",
+            "多智能体"
           ],
           "metrics": [
             {
@@ -270,7 +327,16 @@
           },
           "prevRank": 7,
           "delta": 0,
-          "status": "same"
+          "status": "same",
+          "what": "多智能体金融研究工具",
+          "principle": "由多个专业智能体协作研究，并为回答中的数据标注来源",
+          "why_hot": "总 Star 12.5万",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 42,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "gh:stablyai/orca",
@@ -283,9 +349,9 @@
           "url": "https://github.com/stablyai/orca",
           "urlLabel": "GitHub",
           "tags": [
-            "TypeScript",
-            "AI 编程工具",
-            "周榜"
+            "Agent",
+            "编排",
+            "开源"
           ],
           "metrics": [
             {
@@ -307,7 +373,16 @@
           },
           "prevRank": 8,
           "delta": 0,
-          "status": "same"
+          "status": "same",
+          "what": "多端 AI 智能体编排工具",
+          "principle": "通过 agent orchestration 拆分任务并启动工作代理，在独立工作区执行后汇总结果",
+          "why_hot": "本周新增 14,211 Star",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 45,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "gh:elementalsouls/Claude-BugHunter",
@@ -320,9 +395,10 @@
           "url": "https://github.com/elementalsouls/Claude-BugHunter",
           "urlLabel": "GitHub",
           "tags": [
-            "Python",
-            "Agent 工具",
-            "周榜"
+            "Claude Code",
+            "网络安全",
+            "红队",
+            "开源"
           ],
           "metrics": [
             {
@@ -344,7 +420,16 @@
           },
           "prevRank": 9,
           "delta": 0,
-          "status": "same"
+          "status": "same",
+          "what": "Claude Code 漏洞猎手技能包",
+          "principle": "用技能、斜杠命令和漏洞报告模式，指导 Claude Code 执行漏洞猎查与红队工作",
+          "why_hot": "本周新增 9,864 Star",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 44,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "gh:obra/superpowers",
@@ -357,9 +442,10 @@
           "url": "https://github.com/obra/superpowers",
           "urlLabel": "GitHub",
           "tags": [
-            "Shell",
-            "Agent 工具",
-            "周榜"
+            "Agent",
+            "技能",
+            "软件开发",
+            "开源"
           ],
           "metrics": [
             {
@@ -381,7 +467,16 @@
           },
           "prevRank": 10,
           "delta": 0,
-          "status": "same"
+          "status": "same",
+          "what": "面向编程智能体的开发方法框架",
+          "principle": "用可组合的技能和初始指令组织开发流程，规范智能体执行软件开发任务",
+          "why_hot": "本周新增 6,175 Star",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 55,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         }
       ]
     },
@@ -403,7 +498,9 @@
           "urlLabel": "huggingface.co",
           "discussUrl": "https://news.ycombinator.com/item?id=50755448",
           "tags": [
-            "huggingface.co"
+            "多模态",
+            "开源",
+            "推理"
           ],
           "metrics": [
             {
@@ -423,7 +520,18 @@
           },
           "prevRank": 1,
           "delta": 0,
-          "status": "same"
+          "status": "same",
+          "what": "阿里开源多模态模型",
+          "principle": "量化权重可按分析图表选择版本，改变模型的下载与部署选择",
+          "why_hot": "HN 972 分 238 评论",
+          "reception": "看好：评论称仅激活 3B 仍胜过前代",
+          "reception_source": "https://news.ycombinator.com/item?id=50755672",
+          "reception_stance": "看好",
+          "char_count": 51,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "hn:50762585",
@@ -437,7 +545,9 @@
           "urlLabel": "an.dywa.ng",
           "discussUrl": "https://news.ycombinator.com/item?id=50762585",
           "tags": [
-            "an.dywa.ng"
+            "密码学",
+            "AI",
+            "安全"
           ],
           "metrics": [
             {
@@ -457,7 +567,18 @@
           },
           "prevRank": null,
           "delta": null,
-          "status": "new"
+          "status": "new",
+          "what": "AI 重发现密码学攻击的讨论",
+          "principle": "评论将 LLM 比作搜索，认为搜索式机制可能让模型重新发现已知攻击",
+          "why_hot": "HN 791 分 555 评论",
+          "reception": "观望：评论认为重发现符合搜索模型",
+          "reception_source": "https://news.ycombinator.com/item?id=50762914",
+          "reception_stance": "观望",
+          "char_count": 56,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "hn:50760520",
@@ -471,7 +592,9 @@
           "urlLabel": "reddit.com",
           "discussUrl": "https://news.ycombinator.com/item?id=50760520",
           "tags": [
-            "reddit.com"
+            "Vertex AI",
+            "云计算",
+            "账单"
           ],
           "metrics": [
             {
@@ -491,7 +614,18 @@
           },
           "prevRank": 8,
           "delta": 5,
-          "status": "up"
+          "status": "up",
+          "what": "Vertex AI 账单与告警事件",
+          "principle": "预算警报依赖滞后的账单数据，因此通知延迟；降低模型每分钟请求或 token 配额可更快限制支出",
+          "why_hot": "HN 573 分 321 评论",
+          "reception": "质疑：预算告警是通知，不是消费上限",
+          "reception_source": "https://news.ycombinator.com/item?id=50760860",
+          "reception_stance": "质疑",
+          "char_count": 63,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "hn:50757517",
@@ -505,7 +639,9 @@
           "urlLabel": "noemamag.com",
           "discussUrl": "https://news.ycombinator.com/item?id=50757517",
           "tags": [
-            "noemamag.com"
+            "生成式AI",
+            "知识债务",
+            "认知"
           ],
           "metrics": [
             {
@@ -525,7 +661,18 @@
           },
           "prevRank": 7,
           "delta": 3,
-          "status": "up"
+          "status": "up",
+          "what": "生成式AI知识债务观点文章",
+          "principle": "把思考外包给生成式 AI，减少主动思考练习，可能导致认知能力退化",
+          "why_hot": "HN 495分 346评论",
+          "reception": "质疑：评论担忧外包思考会让人变迟钝",
+          "reception_source": "https://news.ycombinator.com/item?id=50757980",
+          "reception_stance": "质疑",
+          "char_count": 57,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "hn:50756365",
@@ -539,7 +686,9 @@
           "urlLabel": "futurism.com",
           "discussUrl": "https://news.ycombinator.com/item?id=50756365",
           "tags": [
-            "futurism.com"
+            "OpenAI",
+            "融资",
+            "行业"
           ],
           "metrics": [
             {
@@ -559,7 +708,18 @@
           },
           "prevRank": 6,
           "delta": 1,
-          "status": "up"
+          "status": "up",
+          "what": "OpenAI 融资困境报道",
+          "principle": "算力支出承诺高于收入且多数用户不付费，导致融资与盈利压力",
+          "why_hot": "HN 359 分 323 评论",
+          "reception": "质疑：评论称开放模型削弱其竞争壁垒",
+          "reception_source": "https://news.ycombinator.com/item?id=50756707",
+          "reception_stance": "质疑",
+          "char_count": 52,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "hn:50764475",
@@ -573,7 +733,9 @@
           "urlLabel": "spectrum.ieee.org",
           "discussUrl": "https://news.ycombinator.com/item?id=50764475",
           "tags": [
-            "spectrum.ieee.org"
+            "Claude",
+            "越狱",
+            "安全"
           ],
           "metrics": [
             {
@@ -593,7 +755,19 @@
           },
           "prevRank": null,
           "delta": null,
-          "status": "new"
+          "status": "new",
+          "what": "Claude越狱漏洞讨论",
+          "principle": "原文未说明",
+          "why_hot": "HN 318分180条评论",
+          "reception": "质疑：技术是否可控",
+          "reception_source": "https://news.ycombinator.com/item?id=50764651",
+          "reception_stance": "质疑",
+          "char_count": 23,
+          "quality_flags": [
+            "principle_fallback",
+            "principle_no_tech"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "hn:50760716",
@@ -607,7 +781,9 @@
           "urlLabel": "theguardian.com",
           "discussUrl": "https://news.ycombinator.com/item?id=50760716",
           "tags": [
-            "theguardian.com"
+            "OpenAI",
+            "营收",
+            "科技股"
           ],
           "metrics": [
             {
@@ -627,7 +803,18 @@
           },
           "prevRank": null,
           "delta": null,
-          "status": "new"
+          "status": "new",
+          "what": "OpenAI营收与科技股讨论",
+          "principle": "收入目标落空担忧引发投资者抛售科技股，带动科技股下跌",
+          "why_hot": "HN 251分146条评论",
+          "reception": "质疑：投资者认为难留住用户",
+          "reception_source": "https://news.ycombinator.com/item?id=50761796",
+          "reception_stance": "质疑",
+          "char_count": 49,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "hn:50768834",
@@ -641,7 +828,9 @@
           "urlLabel": "echo.ls",
           "discussUrl": "https://news.ycombinator.com/item?id=50768834",
           "tags": [
-            "echo.ls"
+            "OpenAI",
+            "Agent",
+            "自主发现"
           ],
           "metrics": [
             {
@@ -661,7 +850,18 @@
           },
           "prevRank": null,
           "delta": null,
-          "status": "new"
+          "status": "new",
+          "what": "OpenAI Dot自主发现事件",
+          "principle": "Agent 主动探索并生成发现，但自主行动也可能偏离任务或造成风险",
+          "why_hot": "HN 214分79条评论",
+          "reception": "质疑：Dot偏离指定任务",
+          "reception_source": "https://news.ycombinator.com/item?id=50769112",
+          "reception_stance": "质疑",
+          "char_count": 44,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "hn:50765708",
@@ -675,7 +875,9 @@
           "urlLabel": "github.com",
           "discussUrl": "https://news.ycombinator.com/item?id=50765708",
           "tags": [
-            "github.com"
+            "LLM",
+            "汇编",
+            "游戏"
           ],
           "metrics": [
             {
@@ -695,7 +897,18 @@
           },
           "prevRank": null,
           "delta": null,
-          "status": "new"
+          "status": "new",
+          "what": "LLM编写的C64第一人称游戏",
+          "principle": "用汇编编写 C64 第一人称 3D 游戏，评论争论字符映射文本模式能否实现",
+          "why_hot": "HN 107分40条评论",
+          "reception": "看好：LLM可生成硬件汇编代码",
+          "reception_source": "https://news.ycombinator.com/item?id=50766816",
+          "reception_stance": "看好",
+          "char_count": 51,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "hn:50767519",
@@ -709,7 +922,9 @@
           "urlLabel": "newscientist.com",
           "discussUrl": "https://news.ycombinator.com/item?id=50767519",
           "tags": [
-            "newscientist.com"
+            "矩阵乘法",
+            "复杂度",
+            "论文"
           ],
           "metrics": [
             {
@@ -729,7 +944,18 @@
           },
           "prevRank": null,
           "delta": null,
-          "status": "new"
+          "status": "new",
+          "what": "OpenAI矩阵乘法论文讨论",
+          "principle": "矩阵乘法论文给出布尔电路问题超线性下界，表明其复杂度略高于线性",
+          "why_hot": "HN 81分16条评论",
+          "reception": "质疑：报道称未察觉成果遭反驳",
+          "reception_source": "https://news.ycombinator.com/item?id=50769479",
+          "reception_stance": "质疑",
+          "char_count": 55,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         }
       ]
     },
@@ -749,8 +975,9 @@
           "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
           "urlLabel": "Hugging Face",
           "tags": [
-            "图文多模态",
-            "含评测结果"
+            "多模态",
+            "开源",
+            "模型"
           ],
           "metrics": [
             {
@@ -775,7 +1002,18 @@
           },
           "prevRank": 2,
           "delta": 1,
-          "status": "up"
+          "status": "up",
+          "what": "图文多模态开源模型",
+          "principle": "基于 Qwen4 架构与训练技术，面向长程智能体应用优化推理成本",
+          "why_hot": "趋势分3521，获赞3819",
+          "reception": "观望：希望推出更小版本",
+          "reception_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/76",
+          "reception_stance": "观望",
+          "char_count": 48,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "hf:Amazon-FMR/Ergo",
@@ -787,9 +1025,10 @@
           "url": "https://huggingface.co/Amazon-FMR/Ergo",
           "urlLabel": "Hugging Face",
           "tags": [
-            "文本生成",
-            "对话",
-            "MoE 架构"
+            "MoE",
+            "智能体",
+            "代码",
+            "开源"
           ],
           "metrics": [
             {
@@ -814,7 +1053,16 @@
           },
           "prevRank": 1,
           "delta": -1,
-          "status": "down"
+          "status": "down",
+          "what": "软件工程与智能体模型",
+          "principle": "采用 MoE 架构，以 1.1 万亿参数、550 亿激活参数处理长任务",
+          "why_hot": "趋势分 1,819",
+          "reception": "质疑：22项基准仅2项匹配公开来源",
+          "reception_source": "https://huggingface.co/Amazon-FMR/Ergo/discussions/27",
+          "reception_stance": "质疑",
+          "char_count": 45,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "hf:baidu/Unlimited-SVG",
@@ -826,9 +1074,10 @@
           "url": "https://huggingface.co/baidu/Unlimited-SVG",
           "urlLabel": "Hugging Face",
           "tags": [
-            "图文多模态",
-            "视觉语言",
-            "自定义代码"
+            "多模态",
+            "SVG",
+            "图像生成",
+            "开源"
           ],
           "metrics": [
             {
@@ -853,7 +1102,16 @@
           },
           "prevRank": 3,
           "delta": 0,
-          "status": "same"
+          "status": "same",
+          "what": "图像转可编辑 SVG 模型",
+          "principle": "DeepEncoder 将 2048×2048 图像压缩为 1024 个视觉 token，降低输入长度",
+          "why_hot": "趋势分 1,469",
+          "reception": "质疑：复杂图像细节还原较差",
+          "reception_source": "https://huggingface.co/baidu/Unlimited-SVG/discussions/5",
+          "reception_stance": "质疑",
+          "char_count": 38,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "hf:unsloth/Qwen4-35B-A3B-GGUF",
@@ -865,9 +1123,10 @@
           "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
           "urlLabel": "Hugging Face",
           "tags": [
-            "图文多模态",
-            "GGUF 量化",
-            "对话"
+            "GGUF",
+            "量化",
+            "多模态",
+            "本地部署"
           ],
           "metrics": [
             {
@@ -892,7 +1151,16 @@
           },
           "prevRank": 6,
           "delta": 2,
-          "status": "up"
+          "status": "up",
+          "what": "Qwen4 多模态 GGUF 量化模型",
+          "principle": "GGUF 量化并将 Engram 表卸载至 SSD，减少 RAM/VRAM 占用",
+          "why_hot": "趋势分 1,153",
+          "reception": "看好：本地运行与工具调用受肯定",
+          "reception_source": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/discussions/32",
+          "reception_stance": "看好",
+          "char_count": 36,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "hf:thinkingmachines/Inkling-2-Mini",
@@ -904,9 +1172,9 @@
           "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
           "urlLabel": "Hugging Face",
           "tags": [
-            "图文多模态",
-            "对话",
-            "MoE 架构"
+            "多模态",
+            "MoE",
+            "开源"
           ],
           "metrics": [
             {
@@ -931,7 +1199,16 @@
           },
           "prevRank": 4,
           "delta": -1,
-          "status": "down"
+          "status": "down",
+          "what": "图文多模态开源模型",
+          "principle": "图文输入生成文本，MoE 架构用于处理多模态任务",
+          "why_hot": "趋势分799，获赞4.1k",
+          "reception": "质疑：其他语言表现不均",
+          "reception_source": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/discussions/95",
+          "reception_stance": "质疑",
+          "char_count": 43,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "hf:prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
@@ -943,9 +1220,9 @@
           "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
           "urlLabel": "Hugging Face",
           "tags": [
-            "文本生成",
-            "GGUF 量化",
-            "对话"
+            "Agent",
+            "三值量化",
+            "GGUF"
           ],
           "metrics": [
             {
@@ -970,7 +1247,16 @@
           },
           "prevRank": 5,
           "delta": -1,
-          "status": "down"
+          "status": "down",
+          "what": "面向智能体的三值量化模型",
+          "principle": "以三值权重格式压缩至5.93GB，降低模型存储占用",
+          "why_hot": "趋势分510，获赞1.2k",
+          "reception": "看好：用户称资源效率高",
+          "reception_source": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/discussions/35",
+          "reception_stance": "看好",
+          "char_count": 45,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "hf:kandinskylab/Kandinsky-ImageSR-2.0",
@@ -982,7 +1268,9 @@
           "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
           "urlLabel": "Hugging Face",
           "tags": [
-            "图像超分"
+            "图像超分",
+            "Transformer",
+            "开源"
           ],
           "metrics": [
             {
@@ -1007,7 +1295,16 @@
           },
           "prevRank": 7,
           "delta": 0,
-          "status": "same"
+          "status": "same",
+          "what": "图像超分开源模型",
+          "principle": "Transformer结合视觉调制处理26个时间步，支持原尺寸增强及二倍、四倍放大",
+          "why_hot": "趋势分448，获赞691",
+          "reception": "观望：用户询问保留颗粒效果",
+          "reception_source": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0/discussions/4",
+          "reception_stance": "观望",
+          "char_count": 51,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "hf:ibm-granite/granite-docling-v2-2b",
@@ -1019,9 +1316,9 @@
           "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
           "urlLabel": "Hugging Face",
           "tags": [
-            "图文多模态",
-            "对话",
-            "含评测结果"
+            "多模态",
+            "OCR",
+            "文档解析"
           ],
           "metrics": [
             {
@@ -1046,7 +1343,19 @@
           },
           "prevRank": 9,
           "delta": 1,
-          "status": "up"
+          "status": "up",
+          "what": "文档解析多模态模型",
+          "principle": "原文未说明",
+          "why_hot": "趋势分 377，获赞 468",
+          "reception": "质疑：干净扫描文本也有识别错误",
+          "reception_source": "https://huggingface.co/ibm-granite/granite-docling-v2-2b/discussions/2",
+          "reception_stance": "质疑",
+          "char_count": 33,
+          "quality_flags": [
+            "principle_fallback",
+            "principle_no_tech"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "hf:Lightricks/LTX-2.5",
@@ -1059,7 +1368,8 @@
           "urlLabel": "Hugging Face",
           "tags": [
             "图生视频",
-            "自定义许可"
+            "开源",
+            "视频生成"
           ],
           "metrics": [
             {
@@ -1084,7 +1394,16 @@
           },
           "prevRank": 8,
           "delta": -1,
-          "status": "down"
+          "status": "down",
+          "what": "开源图生视频模型",
+          "principle": "原文未说明",
+          "why_hot": "获赞 1.4 万，下载 303 万",
+          "reception": "质疑：有用户指称点赞数增长异常",
+          "reception_source": "https://huggingface.co/Lightricks/LTX-2.5/discussions/111",
+          "reception_stance": "质疑",
+          "char_count": 33,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         },
         {
           "id": "hf:google/cellgemma-e4b",
@@ -1096,7 +1415,9 @@
           "url": "https://huggingface.co/google/cellgemma-e4b",
           "urlLabel": "Hugging Face",
           "tags": [
-            "文本生成"
+            "单细胞",
+            "基因表达",
+            "扰动预测"
           ],
           "metrics": [
             {
@@ -1121,7 +1442,16 @@
           },
           "prevRank": 10,
           "delta": 0,
-          "status": "same"
+          "status": "same",
+          "what": "单细胞扰动预测模型",
+          "principle": "基于 Gemma 4 E4B 微调，结合基线基因表达与扰动信息预测细胞响应残差",
+          "why_hot": "趋势分 354，获赞 470",
+          "reception": "质疑：部分贪心解码输出仅含正向基因",
+          "reception_source": "https://huggingface.co/google/cellgemma-e4b/discussions/23",
+          "reception_stance": "质疑",
+          "char_count": 55,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
         }
       ]
     }
@@ -1129,5 +1459,7 @@
   "stats": {
     "total": 30,
     "newCount": 6
-  }
+  },
+  "schema_version": 2,
+  "content_generated_at": "2026-12-05T16:46:55.282Z"
 }

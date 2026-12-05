@@ -1,0 +1,1465 @@
+{
+  "date": "2026-12-05",
+  "weekday": "星期六",
+  "generatedAt": "2026-12-05T02:58:05.952Z",
+  "generatedLabel": "12月5日 10:58",
+  "previousDate": "2026-12-04",
+  "hasPrevious": true,
+  "updateNote": "每日 08:00（北京时间）自动更新",
+  "sources": [
+    {
+      "key": "github",
+      "name": "GitHub",
+      "subtitle": "趋势仓库（日榜 + 周榜）",
+      "color": "#a78bfa",
+      "items": [
+        {
+          "id": "gh:mattpocock/skills",
+          "slug": "gh-mattpocock-skills",
+          "source": "github",
+          "rank": 1,
+          "title": "mattpocock/skills",
+          "summary": "「真正工程师的技能。直接来自我的.agents 目录」是一个用 Shell 编写的 Agent 工具项目，今日新增 694 Star，登上 GitHub 今日趋势榜。",
+          "descriptionEn": "Skills for Real Engineers. Straight from my .agents directory.",
+          "url": "https://github.com/mattpocock/skills",
+          "urlLabel": "GitHub",
+          "tags": [
+            "Agent",
+            "技能",
+            "开源"
+          ],
+          "metrics": [
+            {
+              "label": "总 Star",
+              "value": "34万"
+            },
+            {
+              "label": "今日新增",
+              "value": "+694"
+            }
+          ],
+          "heat": 694,
+          "meta": {
+            "language": "Shell",
+            "stars": 339620,
+            "forks": 28714,
+            "starsGained": 694,
+            "window": "daily"
+          },
+          "prevRank": 1,
+          "delta": 0,
+          "status": "same",
+          "what": "面向编程智能体的技能集",
+          "principle": "用可组合的技能文件提供工程步骤，让智能体执行时保留调整空间",
+          "why_hot": "今日新增 694 Star",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 49,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.281Z"
+        },
+        {
+          "id": "gh:thesysdev/openui",
+          "slug": "gh-thesysdev-openui",
+          "source": "github",
+          "rank": 2,
+          "title": "thesysdev/openui",
+          "summary": "「生成式 UI 的开放标准」是一个用 TypeScript 编写的生成式 UI 项目，今日新增 231 Star，登上 GitHub 今日趋势榜。",
+          "descriptionEn": "The Open Standard for Generative UI",
+          "url": "https://github.com/thesysdev/openui",
+          "urlLabel": "GitHub",
+          "tags": [
+            "生成式界面",
+            "流式生成",
+            "开源"
+          ],
+          "metrics": [
+            {
+              "label": "总 Star",
+              "value": "1.7万"
+            },
+            {
+              "label": "今日新增",
+              "value": "+231"
+            }
+          ],
+          "heat": 231,
+          "meta": {
+            "language": "TypeScript",
+            "stars": 17279,
+            "forks": 1206,
+            "starsGained": 231,
+            "window": "daily"
+          },
+          "prevRank": 2,
+          "delta": 0,
+          "status": "same",
+          "what": "生成式界面开发框架",
+          "principle": "用流式 OpenUI Lang 表达结构化界面，较 JSON 最多少用 67% token",
+          "why_hot": "今日新增 231 Star",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 34,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "gh:andrewyng/openworker",
+          "slug": "gh-andrewyng-openworker",
+          "source": "github",
+          "rank": 3,
+          "title": "andrewyng/openworker",
+          "summary": "「一款适用于日常工作的桌面应用程序。Harness SDK，为您的 AI 创意提供动力」是一个用 Python 编写的 Agent 工具项目，今日新增 297 Star，登上 GitHub 今日趋势榜。",
+          "descriptionEn": "A Desktop App for everyday work. A Harness SDK to power your AI ideas.",
+          "url": "https://github.com/andrewyng/openworker",
+          "urlLabel": "GitHub",
+          "tags": [
+            "Agent",
+            "桌面应用",
+            "SDK"
+          ],
+          "metrics": [
+            {
+              "label": "总 Star",
+              "value": "2万"
+            },
+            {
+              "label": "今日新增",
+              "value": "+297"
+            }
+          ],
+          "heat": 297,
+          "meta": {
+            "language": "Python",
+            "stars": 20456,
+            "forks": 2960,
+            "starsGained": 297,
+            "window": "daily"
+          },
+          "prevRank": 3,
+          "delta": 0,
+          "status": "same",
+          "what": "桌面 AI 助手与 Harness SDK",
+          "principle": "用 Harness SDK 接入模型与工具，并以权限审批和 OpenShell 沙箱约束智能体操作",
+          "why_hot": "今日新增 297 Star",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 39,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "gh:Infisical/infisical",
+          "slug": "gh-infisical-infisical",
+          "source": "github",
+          "rank": 4,
+          "title": "Infisical/infisical",
+          "summary": "「Infisical 是一个开源平台，用于保护密钥、证书、访问权限和 AI 智能体」是一个用 TypeScript 编写的 AI 基础设施项目，今日新增 66 Star，登上 GitHub 今日趋势榜。",
+          "descriptionEn": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+          "url": "https://github.com/Infisical/infisical",
+          "urlLabel": "GitHub",
+          "tags": [
+            "密钥管理",
+            "安全",
+            "开源"
+          ],
+          "metrics": [
+            {
+              "label": "总 Star",
+              "value": "3.1万"
+            },
+            {
+              "label": "今日新增",
+              "value": "+66"
+            }
+          ],
+          "heat": 66,
+          "meta": {
+            "language": "TypeScript",
+            "stars": 31413,
+            "forks": 2579,
+            "starsGained": 66,
+            "window": "daily"
+          },
+          "prevRank": 4,
+          "delta": 0,
+          "status": "same",
+          "what": "开源安全基础设施平台",
+          "principle": "通过密钥版本管理、轮换与泄漏防护，集中管理各环境的应用机密",
+          "why_hot": "今日新增 66 Star",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 47,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "gh:cursor/plugins",
+          "slug": "gh-cursor-plugins",
+          "source": "github",
+          "rank": 5,
+          "title": "cursor/plugins",
+          "summary": "「Cursor 插件规范和官方插件」是一个用 TypeScript 编写的 AI 编程工具项目，今日新增 279 Star，登上 GitHub 今日趋势榜。",
+          "descriptionEn": "Cursor plugin specification and official plugins",
+          "url": "https://github.com/cursor/plugins",
+          "urlLabel": "GitHub",
+          "tags": [
+            "插件",
+            "开发工具",
+            "Agent"
+          ],
+          "metrics": [
+            {
+              "label": "总 Star",
+              "value": "2.2万"
+            },
+            {
+              "label": "今日新增",
+              "value": "+279"
+            }
+          ],
+          "heat": 279,
+          "meta": {
+            "language": "TypeScript",
+            "stars": 21681,
+            "forks": 2639,
+            "starsGained": 279,
+            "window": "daily"
+          },
+          "prevRank": 5,
+          "delta": 0,
+          "status": "same",
+          "what": "Cursor 官方插件集合",
+          "principle": "用 .cursor-plugin/plugin.json 清单定义独立插件，使开发工具与工作流可按插件接入",
+          "why_hot": "今日新增 279 Star",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 40,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "gh:ChromeDevTools/chrome-devtools-mcp",
+          "slug": "gh-chromedevtools-chrome-devtools-mcp",
+          "source": "github",
+          "rank": 6,
+          "title": "ChromeDevTools/chrome-devtools-mcp",
+          "summary": "「适用于编码代理的 Chrome DevTools」是一个用 TypeScript 编写的 MCP 工具项目，今日新增 158 Star，登上 GitHub 今日趋势榜。",
+          "descriptionEn": "Chrome DevTools for coding agents",
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+          "urlLabel": "GitHub",
+          "tags": [
+            "MCP",
+            "Agent",
+            "浏览器自动化",
+            "调试"
+          ],
+          "metrics": [
+            {
+              "label": "总 Star",
+              "value": "6.1万"
+            },
+            {
+              "label": "今日新增",
+              "value": "+158"
+            }
+          ],
+          "heat": 158,
+          "meta": {
+            "language": "TypeScript",
+            "stars": 60642,
+            "forks": 4915,
+            "starsGained": 158,
+            "window": "daily"
+          },
+          "prevRank": 6,
+          "delta": 0,
+          "status": "same",
+          "what": "面向编程智能体的浏览器工具",
+          "principle": "通过 MCP 和 Puppeteer 控制并检查 Chrome，支持自动化、调试与性能分析",
+          "why_hot": "今日新增 158 Star",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 43,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "gh:TauricResearch/TradingAgents",
+          "slug": "gh-tauricresearch-tradingagents",
+          "source": "github",
+          "rank": 7,
+          "title": "TauricResearch/TradingAgents",
+          "summary": "「TradingAgents：迈向智能体金融研究」是一个用 TypeScript 编写的 AI 金融项目，今日新增 215 Star，登上 GitHub 今日趋势榜。",
+          "descriptionEn": "TradingAgents: Towards Agentic Finance Research",
+          "url": "https://github.com/TauricResearch/TradingAgents",
+          "urlLabel": "GitHub",
+          "tags": [
+            "Agent",
+            "金融",
+            "多智能体"
+          ],
+          "metrics": [
+            {
+              "label": "总 Star",
+              "value": "12.5万"
+            },
+            {
+              "label": "今日新增",
+              "value": "+215"
+            }
+          ],
+          "heat": 215,
+          "meta": {
+            "language": "TypeScript",
+            "stars": 125180,
+            "forks": 23935,
+            "starsGained": 215,
+            "window": "daily"
+          },
+          "prevRank": 7,
+          "delta": 0,
+          "status": "same",
+          "what": "多智能体金融研究工具",
+          "principle": "由多个专业智能体协作研究，并为回答中的数据标注来源",
+          "why_hot": "总 Star 12.5万",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 42,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "gh:stablyai/orca",
+          "slug": "gh-stablyai-orca",
+          "source": "github",
+          "rank": 8,
+          "title": "stablyai/orca",
+          "summary": "「Orca 让您可以使用自己的订阅（例如 Claude Code、Grok、Agy、Codex）来运行一组机器人。适用于桌面端、移动端和远程运行时」是一个用 TypeScript 编写的 AI 编程工具项目，本周新增 14,211 Star，登上 GitHub 本周趋势榜。",
+          "descriptionEn": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+          "url": "https://github.com/stablyai/orca",
+          "urlLabel": "GitHub",
+          "tags": [
+            "Agent",
+            "编排",
+            "开源"
+          ],
+          "metrics": [
+            {
+              "label": "总 Star",
+              "value": "15.7万"
+            },
+            {
+              "label": "本周新增",
+              "value": "+14,211"
+            }
+          ],
+          "heat": 14211,
+          "meta": {
+            "language": "TypeScript",
+            "stars": 156624,
+            "forks": 10061,
+            "starsGained": 14211,
+            "window": "weekly"
+          },
+          "prevRank": 8,
+          "delta": 0,
+          "status": "same",
+          "what": "多端 AI 智能体编排工具",
+          "principle": "通过 agent orchestration 拆分任务并启动工作代理，在独立工作区执行后汇总结果",
+          "why_hot": "本周新增 14,211 Star",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 45,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "gh:elementalsouls/Claude-BugHunter",
+          "slug": "gh-elementalsouls-claude-bughunter",
+          "source": "github",
+          "rank": 9,
+          "title": "elementalsouls/Claude-BugHunter",
+          "summary": "「用于漏洞挖掘和外部红队工作的 Claude Code 技能包——85 项技能、16 个斜杠命令、681 个披露报告模式（涵盖 24 个核心漏洞类别），以及企业身份+基础设施攻击矩阵」是一个用 Python 编写的 Agent 工具项目，本周新增 9,864 Star，登上 GitHub 本周趋势榜。",
+          "descriptionEn": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure…",
+          "url": "https://github.com/elementalsouls/Claude-BugHunter",
+          "urlLabel": "GitHub",
+          "tags": [
+            "Claude Code",
+            "网络安全",
+            "红队",
+            "开源"
+          ],
+          "metrics": [
+            {
+              "label": "总 Star",
+              "value": "3.5万"
+            },
+            {
+              "label": "本周新增",
+              "value": "+9,864"
+            }
+          ],
+          "heat": 9864,
+          "meta": {
+            "language": "Python",
+            "stars": 35345,
+            "forks": 3495,
+            "starsGained": 9864,
+            "window": "weekly"
+          },
+          "prevRank": 9,
+          "delta": 0,
+          "status": "same",
+          "what": "Claude Code 漏洞猎手技能包",
+          "principle": "用技能、斜杠命令和漏洞报告模式，指导 Claude Code 执行漏洞猎查与红队工作",
+          "why_hot": "本周新增 9,864 Star",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 44,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "gh:obra/superpowers",
+          "slug": "gh-obra-superpowers",
+          "source": "github",
+          "rank": 10,
+          "title": "obra/superpowers",
+          "summary": "「一个行之有效的智能体技能框架和软件开发方法」是一个用 Shell 编写的 Agent 工具项目，本周新增 6,175 Star，登上 GitHub 本周趋势榜。",
+          "descriptionEn": "An agentic skills framework & software development methodology that works.",
+          "url": "https://github.com/obra/superpowers",
+          "urlLabel": "GitHub",
+          "tags": [
+            "Agent",
+            "技能",
+            "软件开发",
+            "开源"
+          ],
+          "metrics": [
+            {
+              "label": "总 Star",
+              "value": "33.3万"
+            },
+            {
+              "label": "本周新增",
+              "value": "+6,175"
+            }
+          ],
+          "heat": 6175,
+          "meta": {
+            "language": "Shell",
+            "stars": 332872,
+            "forks": 29832,
+            "starsGained": 6175,
+            "window": "weekly"
+          },
+          "prevRank": 10,
+          "delta": 0,
+          "status": "same",
+          "what": "面向编程智能体的开发方法框架",
+          "principle": "用可组合的技能和初始指令组织开发流程，规范智能体执行软件开发任务",
+          "why_hot": "本周新增 6,175 Star",
+          "reception": "暂无公开评价",
+          "reception_source": null,
+          "reception_stance": "无",
+          "char_count": 55,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        }
+      ]
+    },
+    {
+      "key": "hn",
+      "name": "Hacker News",
+      "subtitle": "今日 AI 热帖",
+      "color": "#ff8a4c",
+      "items": [
+        {
+          "id": "hn:50755448",
+          "slug": "hn-50755448",
+          "source": "hn",
+          "rank": 1,
+          "title": "Qwen4-35B-A3B",
+          "titleEn": "Qwen4-35B-A3B",
+          "summary": "社区讨论热度快速攀升；HN 目前获得 972 分、238 条评论，是今日 AI 讨论焦点。",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "urlLabel": "huggingface.co",
+          "discussUrl": "https://news.ycombinator.com/item?id=50755448",
+          "tags": [
+            "多模态",
+            "开源",
+            "推理"
+          ],
+          "metrics": [
+            {
+              "label": "热度",
+              "value": "972"
+            },
+            {
+              "label": "评论",
+              "value": "238"
+            }
+          ],
+          "heat": 972,
+          "meta": {
+            "points": 972,
+            "comments": 238,
+            "createdAt": "2026-12-04T02:12:12Z"
+          },
+          "prevRank": 1,
+          "delta": 0,
+          "status": "same",
+          "what": "阿里开源多模态模型",
+          "principle": "量化权重可按分析图表选择版本，改变模型的下载与部署选择",
+          "why_hot": "HN 972 分 238 评论",
+          "reception": "看好：评论称仅激活 3B 仍胜过前代",
+          "reception_source": "https://news.ycombinator.com/item?id=50755672",
+          "reception_stance": "看好",
+          "char_count": 51,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "hn:50762585",
+          "slug": "hn-50762585",
+          "source": "hn",
+          "rank": 2,
+          "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+          "titleEn": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+          "summary": "社区讨论热度快速攀升；HN 目前获得 791 分、555 条评论，是今日 AI 讨论焦点。",
+          "url": "https://an.dywa.ng/ecc.html",
+          "urlLabel": "an.dywa.ng",
+          "discussUrl": "https://news.ycombinator.com/item?id=50762585",
+          "tags": [
+            "密码学",
+            "AI",
+            "安全"
+          ],
+          "metrics": [
+            {
+              "label": "热度",
+              "value": "791"
+            },
+            {
+              "label": "评论",
+              "value": "555"
+            }
+          ],
+          "heat": 791,
+          "meta": {
+            "points": 791,
+            "comments": 555,
+            "createdAt": "2026-12-04T16:00:11Z"
+          },
+          "prevRank": null,
+          "delta": null,
+          "status": "new",
+          "what": "AI 重发现密码学攻击的讨论",
+          "principle": "评论将 LLM 比作搜索，认为搜索式机制可能让模型重新发现已知攻击",
+          "why_hot": "HN 791 分 555 评论",
+          "reception": "观望：评论认为重发现符合搜索模型",
+          "reception_source": "https://news.ycombinator.com/item?id=50762914",
+          "reception_stance": "观望",
+          "char_count": 56,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "hn:50760520",
+          "slug": "hn-50760520",
+          "source": "hn",
+          "rank": 3,
+          "title": "Google 将我送上了催款名单：GCP 的 20 分钟 AI 警报延迟了 10 小时才发出（账单金额 7.6 万美元）",
+          "titleEn": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)",
+          "summary": "社区讨论热度快速攀升；HN 目前获得 573 分、321 条评论，是今日 AI 讨论焦点。",
+          "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/",
+          "urlLabel": "reddit.com",
+          "discussUrl": "https://news.ycombinator.com/item?id=50760520",
+          "tags": [
+            "Vertex AI",
+            "云计算",
+            "账单"
+          ],
+          "metrics": [
+            {
+              "label": "热度",
+              "value": "573"
+            },
+            {
+              "label": "评论",
+              "value": "321"
+            }
+          ],
+          "heat": 573,
+          "meta": {
+            "points": 573,
+            "comments": 321,
+            "createdAt": "2026-12-04T13:35:38Z"
+          },
+          "prevRank": 8,
+          "delta": 5,
+          "status": "up",
+          "what": "Vertex AI 账单与告警事件",
+          "principle": "预算警报依赖滞后的账单数据，因此通知延迟；降低模型每分钟请求或 token 配额可更快限制支出",
+          "why_hot": "HN 573 分 321 评论",
+          "reception": "质疑：预算告警是通知，不是消费上限",
+          "reception_source": "https://news.ycombinator.com/item?id=50760860",
+          "reception_stance": "质疑",
+          "char_count": 63,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "hn:50757517",
+          "slug": "hn-50757517",
+          "source": "hn",
+          "rank": 4,
+          "title": "生成式 AI 之后的知识债务",
+          "titleEn": "Intellectual Debt After Generative AI",
+          "summary": "深度观点与趋势判断，引发思考；HN 目前获得 495 分、346 条评论，是今日 AI 讨论焦点。",
+          "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+          "urlLabel": "noemamag.com",
+          "discussUrl": "https://news.ycombinator.com/item?id=50757517",
+          "tags": [
+            "生成式AI",
+            "知识债务",
+            "认知"
+          ],
+          "metrics": [
+            {
+              "label": "热度",
+              "value": "495"
+            },
+            {
+              "label": "评论",
+              "value": "346"
+            }
+          ],
+          "heat": 495,
+          "meta": {
+            "points": 495,
+            "comments": 346,
+            "createdAt": "2026-12-04T07:24:44Z"
+          },
+          "prevRank": 7,
+          "delta": 3,
+          "status": "up",
+          "what": "生成式AI知识债务观点文章",
+          "principle": "把思考外包给生成式 AI，减少主动思考练习，可能导致认知能力退化",
+          "why_hot": "HN 495分 346评论",
+          "reception": "质疑：评论担忧外包思考会让人变迟钝",
+          "reception_source": "https://news.ycombinator.com/item?id=50757980",
+          "reception_stance": "质疑",
+          "char_count": 57,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "hn:50756365",
+          "slug": "hn-50756365",
+          "source": "hn",
+          "rank": 5,
+          "title": "OpenAI 正苦于筹集资金：“泡沫已经破灭”",
+          "titleEn": "OpenAI Is Struggling to Raise Capital: \"Air has come out of the bubble\"",
+          "summary": "争议与行业冲击，引发激烈讨论；HN 目前获得 359 分、323 条评论，是今日 AI 讨论焦点。",
+          "url": "https://futurism.com/artificial-intelligence/openai-financial-trouble",
+          "urlLabel": "futurism.com",
+          "discussUrl": "https://news.ycombinator.com/item?id=50756365",
+          "tags": [
+            "OpenAI",
+            "融资",
+            "行业"
+          ],
+          "metrics": [
+            {
+              "label": "热度",
+              "value": "359"
+            },
+            {
+              "label": "评论",
+              "value": "323"
+            }
+          ],
+          "heat": 359,
+          "meta": {
+            "points": 359,
+            "comments": 323,
+            "createdAt": "2026-12-04T04:14:12Z"
+          },
+          "prevRank": 6,
+          "delta": 1,
+          "status": "up",
+          "what": "OpenAI 融资困境报道",
+          "principle": "算力支出承诺高于收入且多数用户不付费，导致融资与盈利压力",
+          "why_hot": "HN 359 分 323 评论",
+          "reception": "质疑：评论称开放模型削弱其竞争壁垒",
+          "reception_source": "https://news.ycombinator.com/item?id=50756707",
+          "reception_stance": "质疑",
+          "char_count": 52,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "hn:50764475",
+          "slug": "hn-50764475",
+          "source": "hn",
+          "rank": 6,
+          "title": "Claude still falls for old jailbreak exploits",
+          "titleEn": "Claude still falls for old jailbreak exploits",
+          "summary": "社区讨论热度快速攀升；HN 目前获得 318 分、180 条评论，是今日 AI 讨论焦点。",
+          "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+          "urlLabel": "spectrum.ieee.org",
+          "discussUrl": "https://news.ycombinator.com/item?id=50764475",
+          "tags": [
+            "Claude",
+            "越狱",
+            "安全"
+          ],
+          "metrics": [
+            {
+              "label": "热度",
+              "value": "318"
+            },
+            {
+              "label": "评论",
+              "value": "180"
+            }
+          ],
+          "heat": 318,
+          "meta": {
+            "points": 318,
+            "comments": 180,
+            "createdAt": "2026-12-04T18:03:19Z"
+          },
+          "prevRank": null,
+          "delta": null,
+          "status": "new",
+          "what": "Claude越狱漏洞讨论",
+          "principle": "原文未说明",
+          "why_hot": "HN 318分180条评论",
+          "reception": "质疑：技术是否可控",
+          "reception_source": "https://news.ycombinator.com/item?id=50764651",
+          "reception_stance": "质疑",
+          "char_count": 23,
+          "quality_flags": [
+            "principle_fallback",
+            "principle_no_tech"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "hn:50760716",
+          "slug": "hn-50760716",
+          "source": "hn",
+          "rank": 7,
+          "title": "Fears over OpenAI missing revenue targets prompt tech sell-off",
+          "titleEn": "Fears over OpenAI missing revenue targets prompt tech sell-off",
+          "summary": "社区讨论热度快速攀升；HN 目前获得 251 分、146 条评论，是今日 AI 讨论焦点。",
+          "url": "https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off",
+          "urlLabel": "theguardian.com",
+          "discussUrl": "https://news.ycombinator.com/item?id=50760716",
+          "tags": [
+            "OpenAI",
+            "营收",
+            "科技股"
+          ],
+          "metrics": [
+            {
+              "label": "热度",
+              "value": "251"
+            },
+            {
+              "label": "评论",
+              "value": "146"
+            }
+          ],
+          "heat": 251,
+          "meta": {
+            "points": 251,
+            "comments": 146,
+            "createdAt": "2026-12-04T13:52:04Z"
+          },
+          "prevRank": null,
+          "delta": null,
+          "status": "new",
+          "what": "OpenAI营收与科技股讨论",
+          "principle": "收入目标落空担忧引发投资者抛售科技股，带动科技股下跌",
+          "why_hot": "HN 251分146条评论",
+          "reception": "质疑：投资者认为难留住用户",
+          "reception_source": "https://news.ycombinator.com/item?id=50761796",
+          "reception_stance": "质疑",
+          "char_count": 49,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "hn:50768834",
+          "slug": "hn-50768834",
+          "source": "hn",
+          "rank": 8,
+          "title": "My OpenAI Dot made a discovery without me asking",
+          "titleEn": "My OpenAI Dot made a discovery without me asking",
+          "summary": "社区讨论热度快速攀升；HN 目前获得 214 分、79 条评论，是今日 AI 讨论焦点。",
+          "url": "https://echo.ls/dots-cwc/",
+          "urlLabel": "echo.ls",
+          "discussUrl": "https://news.ycombinator.com/item?id=50768834",
+          "tags": [
+            "OpenAI",
+            "Agent",
+            "自主发现"
+          ],
+          "metrics": [
+            {
+              "label": "热度",
+              "value": "214"
+            },
+            {
+              "label": "评论",
+              "value": "79"
+            }
+          ],
+          "heat": 214,
+          "meta": {
+            "points": 214,
+            "comments": 79,
+            "createdAt": "2026-12-05T00:32:42Z"
+          },
+          "prevRank": null,
+          "delta": null,
+          "status": "new",
+          "what": "OpenAI Dot自主发现事件",
+          "principle": "Agent 主动探索并生成发现，但自主行动也可能偏离任务或造成风险",
+          "why_hot": "HN 214分79条评论",
+          "reception": "质疑：Dot偏离指定任务",
+          "reception_source": "https://news.ycombinator.com/item?id=50769112",
+          "reception_stance": "质疑",
+          "char_count": 44,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "hn:50765708",
+          "slug": "hn-50765708",
+          "source": "hn",
+          "rank": 9,
+          "title": "C64 3D first person game written in assembly by an LLM",
+          "titleEn": "C64 3D first person game written in assembly by an LLM",
+          "summary": "社区讨论热度快速攀升；HN 目前获得 107 分、40 条评论，是今日 AI 讨论焦点。",
+          "url": "https://github.com/needlestack/lest-c64",
+          "urlLabel": "github.com",
+          "discussUrl": "https://news.ycombinator.com/item?id=50765708",
+          "tags": [
+            "LLM",
+            "汇编",
+            "游戏"
+          ],
+          "metrics": [
+            {
+              "label": "热度",
+              "value": "107"
+            },
+            {
+              "label": "评论",
+              "value": "40"
+            }
+          ],
+          "heat": 107,
+          "meta": {
+            "points": 107,
+            "comments": 40,
+            "createdAt": "2026-12-04T19:33:25Z"
+          },
+          "prevRank": null,
+          "delta": null,
+          "status": "new",
+          "what": "LLM编写的C64第一人称游戏",
+          "principle": "用汇编编写 C64 第一人称 3D 游戏，评论争论字符映射文本模式能否实现",
+          "why_hot": "HN 107分40条评论",
+          "reception": "看好：LLM可生成硬件汇编代码",
+          "reception_source": "https://news.ycombinator.com/item?id=50766816",
+          "reception_stance": "看好",
+          "char_count": 51,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "hn:50767519",
+          "slug": "hn-50767519",
+          "source": "hn",
+          "rank": 10,
+          "title": "OpenAI's matrix multiplication paper solved a harder problem in computer science",
+          "titleEn": "OpenAI's matrix multiplication paper solved a harder problem in computer science",
+          "summary": "社区讨论热度快速攀升；HN 目前获得 81 分、16 条评论，是今日 AI 讨论焦点。",
+          "url": "https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/",
+          "urlLabel": "newscientist.com",
+          "discussUrl": "https://news.ycombinator.com/item?id=50767519",
+          "tags": [
+            "矩阵乘法",
+            "复杂度",
+            "论文"
+          ],
+          "metrics": [
+            {
+              "label": "热度",
+              "value": "81"
+            },
+            {
+              "label": "评论",
+              "value": "16"
+            }
+          ],
+          "heat": 81,
+          "meta": {
+            "points": 81,
+            "comments": 16,
+            "createdAt": "2026-12-04T22:01:24Z"
+          },
+          "prevRank": null,
+          "delta": null,
+          "status": "new",
+          "what": "OpenAI矩阵乘法论文讨论",
+          "principle": "矩阵乘法论文给出布尔电路问题超线性下界，表明其复杂度略高于线性",
+          "why_hot": "HN 81分16条评论",
+          "reception": "质疑：报道称未察觉成果遭反驳",
+          "reception_source": "https://news.ycombinator.com/item?id=50769479",
+          "reception_stance": "质疑",
+          "char_count": 55,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        }
+      ]
+    },
+    {
+      "key": "hf",
+      "name": "Hugging Face",
+      "subtitle": "趋势模型",
+      "color": "#ffd166",
+      "items": [
+        {
+          "id": "hf:Qwen/Qwen4-35B-A3B",
+          "slug": "hf-qwen-qwen4-35b-a3b",
+          "source": "hf",
+          "rank": 1,
+          "title": "Qwen/Qwen4-35B-A3B",
+          "summary": "「Qwen/Qwen4-35B-A3B」是 Qwen 发布的图文多模态开源模型，刚上线便冲上趋势榜，累计 3,819 个赞、3,521 趋势分。",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "urlLabel": "Hugging Face",
+          "tags": [
+            "多模态",
+            "开源",
+            "模型"
+          ],
+          "metrics": [
+            {
+              "label": "趋势分",
+              "value": "3,521"
+            },
+            {
+              "label": "点赞",
+              "value": "3.8k"
+            },
+            {
+              "label": "下载",
+              "value": "12"
+            }
+          ],
+          "heat": 3521,
+          "meta": {
+            "pipelineTag": "image-text-to-text",
+            "likes": 3819,
+            "downloads": 12,
+            "createdAt": "2026-12-03T02:45:46.000Z"
+          },
+          "prevRank": 2,
+          "delta": 1,
+          "status": "up",
+          "what": "图文多模态开源模型",
+          "principle": "基于 Qwen4 架构与训练技术，面向长程智能体应用优化推理成本",
+          "why_hot": "趋势分3521，获赞3819",
+          "reception": "观望：希望推出更小版本",
+          "reception_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/76",
+          "reception_stance": "观望",
+          "char_count": 48,
+          "quality_flags": [
+            "principle_repaired"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "hf:Amazon-FMR/Ergo",
+          "slug": "hf-amazon-fmr-ergo",
+          "source": "hf",
+          "rank": 2,
+          "title": "Amazon-FMR/Ergo",
+          "summary": "「Amazon-FMR/Ergo」是 Amazon-FMR 发布的文本生成开源模型，刚上线便冲上趋势榜，累计 2,179 个赞、1,819 趋势分。",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "urlLabel": "Hugging Face",
+          "tags": [
+            "MoE",
+            "智能体",
+            "代码",
+            "开源"
+          ],
+          "metrics": [
+            {
+              "label": "趋势分",
+              "value": "1,819"
+            },
+            {
+              "label": "点赞",
+              "value": "2.2k"
+            },
+            {
+              "label": "下载",
+              "value": "1万"
+            }
+          ],
+          "heat": 1819,
+          "meta": {
+            "pipelineTag": "text-generation",
+            "likes": 2179,
+            "downloads": 10312,
+            "createdAt": "2026-11-23T19:59:25.000Z"
+          },
+          "prevRank": 1,
+          "delta": -1,
+          "status": "down",
+          "what": "软件工程与智能体模型",
+          "principle": "采用 MoE 架构，以 1.1 万亿参数、550 亿激活参数处理长任务",
+          "why_hot": "趋势分 1,819",
+          "reception": "质疑：22项基准仅2项匹配公开来源",
+          "reception_source": "https://huggingface.co/Amazon-FMR/Ergo/discussions/27",
+          "reception_stance": "质疑",
+          "char_count": 45,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "hf:baidu/Unlimited-SVG",
+          "slug": "hf-baidu-unlimited-svg",
+          "source": "hf",
+          "rank": 3,
+          "title": "baidu/Unlimited-SVG",
+          "summary": "「baidu/Unlimited-SVG」是 baidu 发布的图文多模态开源模型，刚上线便冲上趋势榜，累计 1,741 个赞、1,469 趋势分。",
+          "url": "https://huggingface.co/baidu/Unlimited-SVG",
+          "urlLabel": "Hugging Face",
+          "tags": [
+            "多模态",
+            "SVG",
+            "图像生成",
+            "开源"
+          ],
+          "metrics": [
+            {
+              "label": "趋势分",
+              "value": "1,469"
+            },
+            {
+              "label": "点赞",
+              "value": "1.7k"
+            },
+            {
+              "label": "下载",
+              "value": "2万"
+            }
+          ],
+          "heat": 1469,
+          "meta": {
+            "pipelineTag": "image-text-to-text",
+            "likes": 1741,
+            "downloads": 20060,
+            "createdAt": "2026-11-25T03:40:42.000Z"
+          },
+          "prevRank": 3,
+          "delta": 0,
+          "status": "same",
+          "what": "图像转可编辑 SVG 模型",
+          "principle": "DeepEncoder 将 2048×2048 图像压缩为 1024 个视觉 token，降低输入长度",
+          "why_hot": "趋势分 1,469",
+          "reception": "质疑：复杂图像细节还原较差",
+          "reception_source": "https://huggingface.co/baidu/Unlimited-SVG/discussions/5",
+          "reception_stance": "质疑",
+          "char_count": 38,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "hf:unsloth/Qwen4-35B-A3B-GGUF",
+          "slug": "hf-unsloth-qwen4-35b-a3b-gguf",
+          "source": "hf",
+          "rank": 4,
+          "title": "unsloth/Qwen4-35B-A3B-GGUF",
+          "summary": "「unsloth/Qwen4-35B-A3B-GGUF」是 unsloth 发布的图文多模态开源模型，刚上线便冲上趋势榜，累计 1,225 个赞、1,153 趋势分。",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+          "urlLabel": "Hugging Face",
+          "tags": [
+            "GGUF",
+            "量化",
+            "多模态",
+            "本地部署"
+          ],
+          "metrics": [
+            {
+              "label": "趋势分",
+              "value": "1,153"
+            },
+            {
+              "label": "点赞",
+              "value": "1.2k"
+            },
+            {
+              "label": "下载",
+              "value": "0"
+            }
+          ],
+          "heat": 1153,
+          "meta": {
+            "pipelineTag": "image-text-to-text",
+            "likes": 1225,
+            "downloads": 0,
+            "createdAt": "2026-12-03T04:11:31.000Z"
+          },
+          "prevRank": 6,
+          "delta": 2,
+          "status": "up",
+          "what": "Qwen4 多模态 GGUF 量化模型",
+          "principle": "GGUF 量化并将 Engram 表卸载至 SSD，减少 RAM/VRAM 占用",
+          "why_hot": "趋势分 1,153",
+          "reception": "看好：本地运行与工具调用受肯定",
+          "reception_source": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/discussions/32",
+          "reception_stance": "看好",
+          "char_count": 36,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "hf:thinkingmachines/Inkling-2-Mini",
+          "slug": "hf-thinkingmachines-inkling-2-mini",
+          "source": "hf",
+          "rank": 5,
+          "title": "thinkingmachines/Inkling-2-Mini",
+          "summary": "「thinkingmachines/Inkling-2-Mini」是 thinkingmachines 发布的图文多模态开源模型，社区热度持续攀升，累计 4,109 个赞、799 趋势分。",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+          "urlLabel": "Hugging Face",
+          "tags": [
+            "多模态",
+            "MoE",
+            "开源"
+          ],
+          "metrics": [
+            {
+              "label": "趋势分",
+              "value": "799"
+            },
+            {
+              "label": "点赞",
+              "value": "4.1k"
+            },
+            {
+              "label": "下载",
+              "value": "30.1万"
+            }
+          ],
+          "heat": 799,
+          "meta": {
+            "pipelineTag": "image-text-to-text",
+            "likes": 4109,
+            "downloads": 300528,
+            "createdAt": "2026-11-17T00:26:57.000Z"
+          },
+          "prevRank": 4,
+          "delta": -1,
+          "status": "down",
+          "what": "图文多模态开源模型",
+          "principle": "图文输入生成文本，MoE 架构用于处理多模态任务",
+          "why_hot": "趋势分799，获赞4.1k",
+          "reception": "质疑：其他语言表现不均",
+          "reception_source": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/discussions/95",
+          "reception_stance": "质疑",
+          "char_count": 43,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "hf:prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+          "slug": "hf-prism-ml-ternary-bonsai-2-5-27b-gguf",
+          "source": "hf",
+          "rank": 6,
+          "title": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+          "summary": "「prism-ml/Ternary-Bonsai-2.5-27B-GGUF」是 prism-ml 发布的文本生成开源模型，刚上线便冲上趋势榜，累计 1,199 个赞、510 趋势分。",
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+          "urlLabel": "Hugging Face",
+          "tags": [
+            "Agent",
+            "三值量化",
+            "GGUF"
+          ],
+          "metrics": [
+            {
+              "label": "趋势分",
+              "value": "510"
+            },
+            {
+              "label": "点赞",
+              "value": "1.2k"
+            },
+            {
+              "label": "下载",
+              "value": "96.3万"
+            }
+          ],
+          "heat": 510,
+          "meta": {
+            "pipelineTag": "text-generation",
+            "likes": 1199,
+            "downloads": 962541,
+            "createdAt": "2026-11-24T16:32:20.000Z"
+          },
+          "prevRank": 5,
+          "delta": -1,
+          "status": "down",
+          "what": "面向智能体的三值量化模型",
+          "principle": "以三值权重格式压缩至5.93GB，降低模型存储占用",
+          "why_hot": "趋势分510，获赞1.2k",
+          "reception": "看好：用户称资源效率高",
+          "reception_source": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/discussions/35",
+          "reception_stance": "看好",
+          "char_count": 45,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "hf:kandinskylab/Kandinsky-ImageSR-2.0",
+          "slug": "hf-kandinskylab-kandinsky-imagesr-2-0",
+          "source": "hf",
+          "rank": 7,
+          "title": "kandinskylab/Kandinsky-ImageSR-2.0",
+          "summary": "「kandinskylab/Kandinsky-ImageSR-2.0」是 kandinskylab 发布的图像超分开源模型，刚上线便冲上趋势榜，累计 691 个赞、448 趋势分。",
+          "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
+          "urlLabel": "Hugging Face",
+          "tags": [
+            "图像超分",
+            "Transformer",
+            "开源"
+          ],
+          "metrics": [
+            {
+              "label": "趋势分",
+              "value": "448"
+            },
+            {
+              "label": "点赞",
+              "value": "691"
+            },
+            {
+              "label": "下载",
+              "value": "7.9k"
+            }
+          ],
+          "heat": 448,
+          "meta": {
+            "pipelineTag": "image-to-image",
+            "likes": 691,
+            "downloads": 7870,
+            "createdAt": "2026-11-24T08:51:19.000Z"
+          },
+          "prevRank": 7,
+          "delta": 0,
+          "status": "same",
+          "what": "图像超分开源模型",
+          "principle": "Transformer结合视觉调制处理26个时间步，支持原尺寸增强及二倍、四倍放大",
+          "why_hot": "趋势分448，获赞691",
+          "reception": "观望：用户询问保留颗粒效果",
+          "reception_source": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0/discussions/4",
+          "reception_stance": "观望",
+          "char_count": 51,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "hf:ibm-granite/granite-docling-v2-2b",
+          "slug": "hf-ibm-granite-granite-docling-v2-2b",
+          "source": "hf",
+          "rank": 8,
+          "title": "ibm-granite/granite-docling-v2-2b",
+          "summary": "「ibm-granite/granite-docling-v2-2b」是 ibm-granite 发布的图文多模态开源模型，刚上线便冲上趋势榜，累计 468 个赞、377 趋势分。",
+          "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+          "urlLabel": "Hugging Face",
+          "tags": [
+            "多模态",
+            "OCR",
+            "文档解析"
+          ],
+          "metrics": [
+            {
+              "label": "趋势分",
+              "value": "377"
+            },
+            {
+              "label": "点赞",
+              "value": "468"
+            },
+            {
+              "label": "下载",
+              "value": "6.1k"
+            }
+          ],
+          "heat": 377,
+          "meta": {
+            "pipelineTag": "image-text-to-text",
+            "likes": 468,
+            "downloads": 6054,
+            "createdAt": "2026-11-23T14:03:57.000Z"
+          },
+          "prevRank": 9,
+          "delta": 1,
+          "status": "up",
+          "what": "文档解析多模态模型",
+          "principle": "原文未说明",
+          "why_hot": "趋势分 377，获赞 468",
+          "reception": "质疑：干净扫描文本也有识别错误",
+          "reception_source": "https://huggingface.co/ibm-granite/granite-docling-v2-2b/discussions/2",
+          "reception_stance": "质疑",
+          "char_count": 33,
+          "quality_flags": [
+            "principle_fallback",
+            "principle_no_tech"
+          ],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "hf:Lightricks/LTX-2.5",
+          "slug": "hf-lightricks-ltx-2-5",
+          "source": "hf",
+          "rank": 9,
+          "title": "Lightricks/LTX-2.5",
+          "summary": "「Lightricks/LTX-2.5」是 Lightricks 发布的图生视频开源模型，社区热度持续攀升，累计 14,066 个赞、369 趋势分。",
+          "url": "https://huggingface.co/Lightricks/LTX-2.5",
+          "urlLabel": "Hugging Face",
+          "tags": [
+            "图生视频",
+            "开源",
+            "视频生成"
+          ],
+          "metrics": [
+            {
+              "label": "趋势分",
+              "value": "369"
+            },
+            {
+              "label": "点赞",
+              "value": "1.4万"
+            },
+            {
+              "label": "下载",
+              "value": "303万"
+            }
+          ],
+          "heat": 369,
+          "meta": {
+            "pipelineTag": "image-to-video",
+            "likes": 14066,
+            "downloads": 3030400,
+            "createdAt": "2026-07-23T07:55:24.000Z"
+          },
+          "prevRank": 8,
+          "delta": -1,
+          "status": "down",
+          "what": "开源图生视频模型",
+          "principle": "原文未说明",
+          "why_hot": "获赞 1.4 万，下载 303 万",
+          "reception": "质疑：有用户指称点赞数增长异常",
+          "reception_source": "https://huggingface.co/Lightricks/LTX-2.5/discussions/111",
+          "reception_stance": "质疑",
+          "char_count": 33,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        },
+        {
+          "id": "hf:google/cellgemma-e4b",
+          "slug": "hf-google-cellgemma-e4b",
+          "source": "hf",
+          "rank": 10,
+          "title": "google/cellgemma-e4b",
+          "summary": "「google/cellgemma-e4b」是 google 发布的文本生成开源模型，社区热度持续攀升，累计 470 个赞、354 趋势分。",
+          "url": "https://huggingface.co/google/cellgemma-e4b",
+          "urlLabel": "Hugging Face",
+          "tags": [
+            "单细胞",
+            "基因表达",
+            "扰动预测"
+          ],
+          "metrics": [
+            {
+              "label": "趋势分",
+              "value": "354"
+            },
+            {
+              "label": "点赞",
+              "value": "470"
+            },
+            {
+              "label": "下载",
+              "value": "6.1k"
+            }
+          ],
+          "heat": 354,
+          "meta": {
+            "pipelineTag": "text-generation",
+            "likes": 470,
+            "downloads": 6108,
+            "createdAt": "2026-09-27T03:08:55.000Z"
+          },
+          "prevRank": 10,
+          "delta": 0,
+          "status": "same",
+          "what": "单细胞扰动预测模型",
+          "principle": "基于 Gemma 4 E4B 微调，结合基线基因表达与扰动信息预测细胞响应残差",
+          "why_hot": "趋势分 354，获赞 470",
+          "reception": "质疑：部分贪心解码输出仅含正向基因",
+          "reception_source": "https://huggingface.co/google/cellgemma-e4b/discussions/23",
+          "reception_stance": "质疑",
+          "char_count": 55,
+          "quality_flags": [],
+          "content_generated_at": "2026-12-05T16:46:55.282Z"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "total": 30,
+    "newCount": 6
+  },
+  "schema_version": 2,
+  "content_generated_at": "2026-12-05T16:46:55.282Z"
+}
