@@ -1,0 +1,17 @@
+{
+  "name": "ai-hot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI热榜 - 每日汇总 GitHub / Hacker News / Hugging Face 的 AI 热门内容",
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "build": "node scripts/build.mjs",
+    "daily": "node scripts/daily.mjs"
+  },
+  "devDependencies": {
+    "cheerio": "^1.0.0",
+    "sharp": "^0.35.6",
+    "undici": "^7.0.0"
+  }
+}
