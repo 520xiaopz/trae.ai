@@ -2,7 +2,7 @@ name: Daily AI Hot
 
 on:
   schedule:
-    - cron: 'H 8 * * *'
+    - cron: '30 8 * * *'
       timezone: 'Asia/Shanghai'
   workflow_dispatch:
 
