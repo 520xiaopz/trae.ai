@@ -2,7 +2,8 @@ name: Daily AI Hot
 
 on:
   schedule:
-    - cron: '0 0 * * *'
+    - cron: 'H 8 * * *'
+      timezone: 'Asia/Shanghai'
   workflow_dispatch:
 
 permissions:
@@ -11,13 +12,16 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    concurrency:
+      group: build-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,7 +33,7 @@ jobs:
         env:
           SITE_URL: https://520xiaopz.github.io/trae.ai
           GITHUB_TOKEN: ${{ github.token }}
-          GEN_BATCH_SIZE: 3
+          GEN_BATCH_SIZE: 4
           GEN_DELAY_MS: 46000
         run: |
           npm run fetch
@@ -48,6 +52,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
